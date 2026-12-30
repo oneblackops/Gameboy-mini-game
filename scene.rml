@@ -91,7 +91,9 @@
                 <Node x="-640.96106" y="75.410278" styleValue="target" name="TARGET" hidden="true" locked="true" complexDependency="true" id="1:2104">
                     <TranslationConstraint targetId="1:2103" strength="0.89999998" name="Translation" locked="true" id="1:2105"/>
                 </Node>
-                <Joystick posX="836.52209" posY="-2019.9921" xId="1:4659" worldSpace="true" name="Joystick" id="1:2106"/>
+                <Joystick posX="836.52209" posY="-2019.9921" xId="1:4659" worldSpace="true" name="Joystick" id="1:2106">
+                    <DataBindContext sourcePathIds="2:771-8:601" propertyKey="299" id="8:610"/>
+                </Joystick>
             </Node>
             <Shape x="-3.9056005" y="0.70330083" scaleX="0.83333331" scaleY="0.83333331" name="light" complexDependency="true" id="0:241">
                 <Ellipse width="934" height="934" id="0:242"/>
@@ -1696,6 +1698,8 @@
                             </Node>
                         </Node>
                         <Node x="-1.3609086" y="-4.0143728e-05" scaleX="0.090908788" scaleY="0.090908788" name="JET" id="1:3139">
+                            <DataBindContext sourcePathIds="2:771-8:603" propertyKey="15" id="8:611"/>
+                            <DataBindContext sourcePathIds="2:771-8:605" propertyKey="16" converterId="8:607" id="8:612"/>
                             <Shape x="-0.60476065" y="10.711059" scaleX="3.5714438" scaleY="3.5714438" name="JET HITBOX" id="1:3140">
                                 <Rectangle width="71" height="67" name="Path" id="1:3141"/>
                             </Shape>
@@ -3690,8 +3694,7 @@
                 <EntryState x="-40" y="200" id="1:5280"/>
                 <ExitState x="300" y="200" id="1:5281"/>
                 <AnyState x="100" y="200" id="1:5282">
-                    <StateTransition stateToId="1:4667" duration="250" interpolationType="cubic" id="1:4668">
-                        <DataBindContext sourcePathIds="2:771-7:16" propertyKey="158" id="7:150"/>
+                    <StateTransition stateToId="1:4667" duration="250" interpolationType="cubic" disabled="true" id="1:4668">
                         <TransitionViewModelCondition id="1:4669">
                             <TransitionPropertyViewModelComparator id="1:4192">
                                 <BindablePropertyNumber id="1:4191">
@@ -3702,8 +3705,7 @@
                         </TransitionViewModelCondition>
                         <CubicEaseInterpolator id="1:5461"/>
                     </StateTransition>
-                    <StateTransition stateToId="1:4695" duration="250" interpolationType="cubic" id="1:4696">
-                        <DataBindContext sourcePathIds="2:771-7:16" propertyKey="158" id="7:151"/>
+                    <StateTransition stateToId="1:4695" duration="250" interpolationType="cubic" disabled="true" id="1:4696">
                         <TransitionViewModelCondition id="1:4697">
                             <TransitionPropertyViewModelComparator id="1:4196">
                                 <BindablePropertyNumber id="1:4195">
@@ -3714,8 +3716,7 @@
                         </TransitionViewModelCondition>
                         <CubicEaseInterpolator id="1:5462"/>
                     </StateTransition>
-                    <StateTransition stateToId="1:4674" duration="250" interpolationType="cubic" id="1:4675">
-                        <DataBindContext sourcePathIds="2:771-7:16" propertyKey="158" id="7:152"/>
+                    <StateTransition stateToId="1:4674" duration="250" interpolationType="cubic" disabled="true" id="1:4675">
                         <TransitionViewModelCondition id="1:4676">
                             <TransitionPropertyViewModelComparator id="1:4200">
                                 <BindablePropertyNumber id="1:4199">
@@ -3726,8 +3727,7 @@
                         </TransitionViewModelCondition>
                         <CubicEaseInterpolator id="1:5463"/>
                     </StateTransition>
-                    <StateTransition stateToId="1:4681" duration="250" interpolationType="cubic" id="1:4682">
-                        <DataBindContext sourcePathIds="2:771-7:16" propertyKey="158" id="7:153"/>
+                    <StateTransition stateToId="1:4681" duration="250" interpolationType="cubic" disabled="true" id="1:4682">
                         <TransitionViewModelCondition id="1:4683">
                             <TransitionPropertyViewModelComparator id="1:4204">
                                 <BindablePropertyNumber id="1:4203">
@@ -3738,8 +3738,7 @@
                         </TransitionViewModelCondition>
                         <CubicEaseInterpolator id="1:5465"/>
                     </StateTransition>
-                    <StateTransition stateToId="1:4688" duration="250" interpolationType="cubic" id="1:4689">
-                        <DataBindContext sourcePathIds="2:771-7:16" propertyKey="158" id="7:154"/>
+                    <StateTransition stateToId="1:4688" duration="250" interpolationType="cubic" disabled="true" id="1:4689">
                         <TransitionViewModelCondition id="1:4690">
                             <TransitionPropertyViewModelComparator id="1:4208">
                                 <BindablePropertyNumber id="1:4207">
@@ -5989,6 +5988,7 @@
     <DataConverterOperationValue operationValue="50" name="plus" id="1:46"/>
     <DataConverterOperationValue operationValue="50" operationType="subtract" name="minus" id="1:47"/>
     <DataConverterOperationValue operationType="multiply" operationValue="0.012" name="ROCK SPIN" id="8:51"/>
+    <DataConverterOperationValue operationType="multiply" operationValue="0.090908788" name="JET SCALE" id="8:607"/>
     <DataConverterRangeMapper minInput="2" maxInput="3" minOutput="1" maxOutput="0" clampLower="true" clampUpper="true" name="ROW HAS VALUE" id="8:182"/>
     <DataConverterRangeMapper minInput="0" maxInput="3" minOutput="-104" maxOutput="112" name="SETTINGS ROW Y" id="8:52"/>
     <DataConverterToString decimals="0" round="true" name="SCORE TEXT" id="7:11"/>
@@ -6027,7 +6027,9 @@
         <ViewModelPropertyBoolean name="GAME OVER ACTIVE" id="7:3"/>
         <ViewModelPropertyNumber name="SCORE" id="7:4"/>
         <ViewModelPropertyNumber name="CHOICE" id="7:5"/>
-        <ViewModelPropertyNumber name="JET MOVE MS" id="7:16"/>
+        <ViewModelPropertyNumber name="JET POSITION" id="8:601"/>
+        <ViewModelPropertyNumber name="JET TILT" id="8:603"/>
+        <ViewModelPropertyNumber name="JET WIDTH" id="8:605"/>
         <ViewModelPropertyBoolean name="LightActive" id="0:213"/>
         <ViewModelPropertyTrigger name="HIT" id="2:4752"/>
         <ViewModelPropertyBoolean name="START" id="2:3062"/>
@@ -6074,7 +6076,9 @@
             <ViewModelInstanceBoolean viewModelPropertyId="7:3" id="7:8"/>
             <ViewModelInstanceNumber viewModelPropertyId="7:4" id="7:9"/>
             <ViewModelInstanceNumber viewModelPropertyId="7:5" id="7:10"/>
-            <ViewModelInstanceNumber propertyValue="250" viewModelPropertyId="7:16" id="7:17"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:601" id="8:602"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:603" id="8:604"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="8:605" id="8:606"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>

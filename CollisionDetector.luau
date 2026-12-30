@@ -30,6 +30,24 @@ local WAVE_GAP = { 1.4, 0.7 }
 -- Milliseconds the jet takes to change lane.
 local JET_MOVE_MS = { 250, 120 }
 
+-- ── Jet feel ────────────────────────────────────────────────
+-- The jet is pulled to its lane by a spring, so it speeds up, slows
+-- down and can change its mind halfway.
+
+-- 1 stops dead on the lane. Lower drifts past it and settles back.
+local JET_DAMPING = 0.78
+
+-- How far the jet leans into a one lane move, in degrees, and the most
+-- it can ever lean.
+local JET_LEAN = 20
+local JET_MAX_LEAN = 28
+
+-- How quickly it leans over and levels out. Lower feels heavier.
+local JET_LEAN_RATE = 18
+
+-- How much narrower the jet looks at full lean, as if it rolled.
+local JET_ROLL = 0.22
+
 -- What the DIFFICULTY setting does to rock speed and wave rate.
 local DIFFICULTY_NAMES = { 'EASY', 'NORMAL', 'HARD' }
 local DIFFICULTY_PACE = { 0.75, 1, 1.25 }
@@ -56,6 +74,9 @@ local LANE_X = { -257, -131, 7, 136, 268 }
 local ROCK_PARK_Y = -90
 local ROCK_END_Y = 580
 
+-- The jet's x with JET POSITION at -1 and at 1.
+local JET_LEFT_X = -258
+local JET_RIGHT_X = 264
 local JET_Y = 421
 -- About 75% of the drawn hitbox. Lower is more forgiving.
 local JET_HALF_W = 26.6
@@ -95,10 +116,11 @@ type CollisionDetector = {
   lanes: { { Rock } },
   nextWave: number,
 
-  -- Follows the jet's slide between lanes. 1 is far left, 5 far right.
-  jetFrom: number,
-  jetTo: number,
-  jetTime: number,
+  -- Where the jet is, from -1 (far left) to 1 (far right), how fast it
+  -- is moving, and its lean, where 1 is a full one lane lean.
+  jetPosition: number,
+  jetVelocity: number,
+  jetLean: number,
 
   gameOver: PropertyTrigger?,
   over: Property<boolean>?,
@@ -119,7 +141,9 @@ type CollisionDetector = {
   choice: Property<number>?,
   jetLoc: Property<number>?,
   mode: Property<number>?,
-  jetMoveMs: Property<number>?,
+  jetPositionProperty: Property<number>?,
+  jetTilt: Property<number>?,
+  jetWidth: Property<number>?,
 }
 
 -- ── Small helpers ───────────────────────────────────────────
@@ -190,10 +214,6 @@ end
 
 local function pace(self: CollisionDetector): number
   return DIFFICULTY_PACE[numberOf(self.difficulty) + 1] or 1
-end
-
-local function updateJetSpeed(self: CollisionDetector)
-  setNumber(self.jetMoveMs, math.floor(ramp(self, JET_MOVE_MS) + 0.5))
 end
 
 -- ── Rocks ───────────────────────────────────────────────────
@@ -291,30 +311,53 @@ end
 
 -- ── The jet ─────────────────────────────────────────────────
 
--- Where the jet is, matching the MAIN GAME layer: it slides to the
--- newest lane, and only changes course once a slide has finished.
+local function showJet(self: CollisionDetector)
+  local degrees = math.max(
+    -JET_MAX_LEAN,
+    math.min(JET_MAX_LEAN, self.jetLean * JET_LEAN)
+  )
+  setNumber(self.jetPositionProperty, self.jetPosition)
+  setNumber(self.jetTilt, math.rad(degrees))
+  setNumber(
+    self.jetWidth,
+    1 - JET_ROLL * math.abs(degrees) / JET_MAX_LEAN
+  )
+end
+
+local function centerJet(self: CollisionDetector)
+  self.jetPosition = 0
+  self.jetVelocity = 0
+  self.jetLean = 0
+  showJet(self)
+end
+
+-- Flies the jet towards the lane in JET LOC. Returns its x.
 local function moveJet(self: CollisionDetector, seconds: number): number
   local loc = math.max(-100, math.min(100, numberOf(self.jetLoc)))
   setNumber(self.jetLoc, loc)
-  local target = math.floor((loc + 100) / 50 + 0.5) + 1
+  local target = loc / 100
 
-  if self.jetFrom == self.jetTo and target ~= self.jetTo then
-    self.jetTo = target
-    self.jetTime = 0
+  -- A spring this stiff covers about 95% of the move in JET_MOVE_MS.
+  local stiffness = 4000 / ramp(self, JET_MOVE_MS)
+  -- The top speed of a one lane move, which gives a full lean.
+  local laneSpeed = stiffness * 0.22
+
+  -- Small steps, so it flies the same at any frame rate.
+  local steps = math.max(1, math.ceil(seconds * 240))
+  local dt = seconds / steps
+  for _ = 1, steps do
+    local pull = (target - self.jetPosition) * stiffness * stiffness
+    local drag = 2 * JET_DAMPING * stiffness * self.jetVelocity
+    self.jetVelocity += (pull - drag) * dt
+    self.jetPosition += self.jetVelocity * dt
+
+    local lean = self.jetVelocity / laneSpeed
+    self.jetLean += (lean - self.jetLean) * math.min(JET_LEAN_RATE * dt, 1)
   end
 
-  if self.jetFrom ~= self.jetTo then
-    self.jetTime += seconds
-    local t = self.jetTime / (math.max(numberOf(self.jetMoveMs), 1) / 1000)
-    if t >= 1 then
-      self.jetFrom = self.jetTo
-    else
-      local eased = t * t * (3 - 2 * t)
-      return LANE_X[self.jetFrom]
-        + (LANE_X[self.jetTo] - LANE_X[self.jetFrom]) * eased
-    end
-  end
-  return LANE_X[self.jetTo]
+  showJet(self)
+  return JET_LEFT_X
+    + (JET_RIGHT_X - JET_LEFT_X) * (self.jetPosition + 1) / 2
 end
 
 -- Scores passed rocks. Returns true when a rock touches the jet.
@@ -325,7 +368,6 @@ local function checkRocks(self: CollisionDetector, jetX: number): boolean
         if rock.y - ROCK_RADIUS > JET_Y + JET_HALF_H then
           rock.passed = true
           setNumber(self.score, numberOf(self.score) + 1)
-          updateJetSpeed(self)
         else
           -- Distance from the rock's centre to the jet's box.
           local dx = math.max(math.abs(LANE_X[i] - jetX) - JET_HALF_W, 0)
@@ -352,12 +394,9 @@ end
 local function beginRound(self: CollisionDetector)
   parkRocks(self)
   self.nextWave = FIRST_WAVE_DELAY
-  self.jetFrom = 3
-  self.jetTo = 3
-  self.jetTime = 0
+  centerJet(self)
   setNumber(self.jetLoc, 0)
   setNumber(self.score, 0)
-  updateJetSpeed(self)
   setFlag(self.over, false)
   setFlag(self.start, true)
   self.playing = true
@@ -506,7 +545,9 @@ function init(self: CollisionDetector, context: Context): boolean
   self.choice = vm:getNumber('CHOICE')
   self.jetLoc = vm:getNumber('JET LOC')
   self.mode = vm:getNumber('MODE')
-  self.jetMoveMs = vm:getNumber('JET MOVE MS')
+  self.jetPositionProperty = vm:getNumber('JET POSITION')
+  self.jetTilt = vm:getNumber('JET TILT')
+  self.jetWidth = vm:getNumber('JET WIDTH')
 
   for lane = 1, LANE_COUNT do
     local rocks: { Rock } = {}
@@ -578,9 +619,9 @@ return function(): Node<CollisionDetector>
     menuMode = 0,
     lanes = {},
     nextWave = 0,
-    jetFrom = 3,
-    jetTo = 3,
-    jetTime = 0,
+    jetPosition = 0,
+    jetVelocity = 0,
+    jetLean = 0,
 
     gameOver = nil,
     over = nil,
@@ -601,7 +642,9 @@ return function(): Node<CollisionDetector>
     choice = nil,
     jetLoc = nil,
     mode = nil,
-    jetMoveMs = nil,
+    jetPositionProperty = nil,
+    jetTilt = nil,
+    jetWidth = nil,
 
     init = init,
     advance = advance,
