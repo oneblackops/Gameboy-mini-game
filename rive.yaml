@@ -1,0 +1,8 @@
+name: gameboy
+workspace: 729521  # joshuaegwu16's Space
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+push:
+  projectId: 399059
+  fileId: 1760992
