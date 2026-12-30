@@ -15,6 +15,7 @@
 -- nothing is left behind when it is destroyed.
 -- ============================================================
 
+local ButtonMotion = require('ButtonMotion')
 local Console = require('Console')
 local GlobalSettings = require('GlobalSettings')
 local MainMenu = require('MainMenu')
@@ -51,6 +52,11 @@ type ConsoleManager = {
   buttons: { ButtonInput },
   holdLeft: Property<boolean>?,
   holdRight: Property<boolean>?,
+  -- A direction already held when a game starts counts only once it
+  -- has been let go and pressed again.
+  ignoreLeft: boolean,
+  ignoreRight: boolean,
+  buttonMotion: ButtonMotion.ButtonMotion?,
 
   games: { Console.Game },
   -- The game on screen, or the one that just ended.
@@ -99,9 +105,14 @@ local function clearButtons(self: ConsoleManager)
   end
 end
 
-local function clearHolds(self: ConsoleManager)
-  setFlag(self.holdLeft, false)
-  setFlag(self.holdRight, false)
+local function ignoreHolds(self: ConsoleManager)
+  self.ignoreLeft = true
+  self.ignoreRight = true
+end
+
+local function updateHolds(self: ConsoleManager)
+  self.ignoreLeft = self.ignoreLeft and isOn(self.holdLeft)
+  self.ignoreRight = self.ignoreRight and isOn(self.holdRight)
 end
 
 -- ── Screens ─────────────────────────────────────────────────
@@ -130,7 +141,7 @@ local function startGame(self: ConsoleManager, index: number)
     return
   end
   goTo(self, 'PLAYING')
-  clearHolds(self)
+  ignoreHolds(self)
   host.setScore(0)
   local game = self.games[index]
   self.gameIndex = index
@@ -237,8 +248,12 @@ local function createHost(self: ConsoleManager, vm: ViewModel): Console.Host
       setText(message, text)
     end,
     heldDirection = function(): number
-      local left = if isOn(self.holdLeft) then 1 else 0
-      local right = if isOn(self.holdRight) then 1 else 0
+      local left = if isOn(self.holdLeft) and not self.ignoreLeft
+        then 1
+        else 0
+      local right = if isOn(self.holdRight) and not self.ignoreRight
+        then 1
+        else 0
       return right - left
     end,
     shake = function(amount: number)
@@ -287,6 +302,7 @@ function init(self: ConsoleManager, context: Context): boolean
   self.clip:lineTo(Vector.xy(0, Console.HEIGHT))
   self.clip:close()
 
+  self.buttonMotion = ButtonMotion.new(vm)
   self.settings = GlobalSettings.new(vm)
   self.host = createHost(self, vm)
   self.games = MainMenu.createGames()
@@ -301,6 +317,10 @@ function advance(self: ConsoleManager, seconds: number): boolean
   if self.settings then
     GlobalSettings.apply(self.settings)
   end
+  if self.buttonMotion then
+    ButtonMotion.update(self.buttonMotion, seconds)
+  end
+  updateHolds(self)
 
   if not isOn(self.power) then
     if self.screen ~= 'OFF' then
@@ -308,7 +328,6 @@ function advance(self: ConsoleManager, seconds: number): boolean
     end
     -- Presses do nothing while the console is off.
     clearButtons(self)
-    clearHolds(self)
     return true
   end
 
@@ -378,6 +397,9 @@ return function(): Node<ConsoleManager>
     buttons = {},
     holdLeft = nil,
     holdRight = nil,
+    ignoreLeft = false,
+    ignoreRight = false,
+    buttonMotion = nil,
 
     games = {},
     gameIndex = 1,

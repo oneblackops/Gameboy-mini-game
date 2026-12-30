@@ -116,7 +116,21 @@
             <Node x="-0.80712891" y="-75" scaleX="3.0799973" scaleY="3.0799973" name="FACE" locked="true" complexDependency="true" id="1:2117">
                 <Node x="4.4594226" y="137.5675" name="ALL BUTTON" locked="true" id="1:2118">
                     <Node x="103.5" y="-5.75" name="BUTTON" locked="true" id="1:2119">
+                        <Shape x="30.75" y="-14" name="A HITBOX" id="8:1131">
+                            <Ellipse width="50" height="50" name="Path" id="8:1132"/>
+                        </Shape>
+                        <Shape x="30.75" y="-14" opacity="0" name="A SHADE" id="8:1133">
+                            <DataBindContext sourcePathIds="2:771-8:1113" propertyKey="18" converterId="8:1129" id="8:1134"/>
+                            <DataBindContext sourcePathIds="2:771-8:1113" propertyKey="16" converterId="8:1127" id="8:1135"/>
+                            <DataBindContext sourcePathIds="2:771-8:1113" propertyKey="17" converterId="8:1127" id="8:1136"/>
+                            <Ellipse width="45" height="45" name="Path" id="8:1137"/>
+                            <Fill name="Fill 1" id="8:1138">
+                                <SolidColor colorValue="FF000000" name="Component" id="8:1139"/>
+                            </Fill>
+                        </Shape>
                         <Shape x="30.75" y="-14" name="A" locked="true" id="1:2120">
+                            <DataBindContext sourcePathIds="2:771-8:1113" propertyKey="16" converterId="8:1127" id="8:1140"/>
+                            <DataBindContext sourcePathIds="2:771-8:1113" propertyKey="17" converterId="8:1127" id="8:1141"/>
                             <Ellipse width="45" height="45" name="Path" locked="true" id="1:2121"/>
                             <Fill fillRule="clockwise" name="Fill 2" locked="true" id="1:2122">
                                 <SolidColor colorValue="FF34081F" name="Component" locked="true" id="1:2123"/>
@@ -143,7 +157,21 @@
                                 <SolidColor colorValue="FF000000" name="Component" locked="true" id="1:2138"/>
                             </Fill>
                         </Shape>
+                        <Shape x="-30.75" y="14" name="B HITBOX" id="8:1142">
+                            <Ellipse width="50" height="50" name="Path" id="8:1143"/>
+                        </Shape>
+                        <Shape x="-30.75" y="14" opacity="0" name="B SHADE" id="8:1144">
+                            <DataBindContext sourcePathIds="2:771-8:1115" propertyKey="18" converterId="8:1129" id="8:1145"/>
+                            <DataBindContext sourcePathIds="2:771-8:1115" propertyKey="16" converterId="8:1127" id="8:1146"/>
+                            <DataBindContext sourcePathIds="2:771-8:1115" propertyKey="17" converterId="8:1127" id="8:1147"/>
+                            <Ellipse width="45" height="45" name="Path" id="8:1148"/>
+                            <Fill name="Fill 1" id="8:1149">
+                                <SolidColor colorValue="FF000000" name="Component" id="8:1150"/>
+                            </Fill>
+                        </Shape>
                         <Shape x="-30.75" y="14" name="B" locked="true" id="1:2139">
+                            <DataBindContext sourcePathIds="2:771-8:1115" propertyKey="16" converterId="8:1127" id="8:1151"/>
+                            <DataBindContext sourcePathIds="2:771-8:1115" propertyKey="17" converterId="8:1127" id="8:1152"/>
                             <Ellipse width="45" height="45" name="Path" locked="true" id="1:2140"/>
                             <Fill fillRule="clockwise" isVisible="false" name="Fill 2" locked="true" id="1:2141">
                                 <SolidColor colorValue="FF34081F" name="Component" locked="true" id="1:2142"/>
@@ -200,64 +228,68 @@
                                 <Rectangle width="83" height="85" name="Path" id="1:2177"/>
                             </Shape>
                         </Node>
-                        <Shape x="0.25" y="0.25" name="Ellipse" locked="true" id="1:2178">
-                            <Ellipse width="20" height="20" name="Path" locked="true" id="1:2179"/>
-                            <Stroke thickness="15" blendModeValue="softLight" name="Stroke 1" locked="true" id="1:2180">
-                                <LinearGradient startX="0.45729464" startY="14" endX="-0.25" endY="-14" name="Component" locked="true" id="1:2181">
-                                    <GradientStop name="Component" locked="true" id="1:2182"/>
-                                    <GradientStop colorValue="FF000000" position="1" name="Component" locked="true" id="1:2183"/>
-                                </LinearGradient>
-                                <Feather strength="1.5" name="Component" locked="true" id="1:2184"/>
-                            </Stroke>
-                            <Fill name="Fill 1" locked="true" id="1:2185">
-                                <SolidColor colorValue="FF2A2A2A" name="Component" locked="true" id="1:2186"/>
-                            </Fill>
-                            <Fill fillRule="clockwise" blendModeValue="softLight" name="Fill 2" locked="true" id="1:2187">
-                                <LinearGradient startX="-0.25" startY="-14" endY="14" name="Component" locked="true" id="1:2188">
-                                    <GradientStop colorValue="FF000000" name="Component" locked="true" id="1:2189"/>
-                                    <GradientStop position="0.99047631" name="Component" locked="true" id="1:2190"/>
-                                </LinearGradient>
-                                <Feather strength="4" inner="true" name="Component" locked="true" id="1:2191"/>
-                            </Fill>
-                            <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 4" locked="true" id="1:2192">
-                                <SolidColor colorValue="FFCECECE" name="Component" locked="true" id="1:2193"/>
-                                <Feather strength="2" offsetY="2" inner="true" name="Component" locked="true" id="1:2194"/>
-                            </Fill>
-                            <Fill fillRule="clockwise" blendModeValue="colorDodge" name="Fill 4" locked="true" id="1:2195">
-                                <SolidColor colorValue="FF1B1B1B" name="Component" locked="true" id="1:2196"/>
-                                <Feather strength="2" offsetY="-2" inner="true" name="Component" locked="true" id="1:2197"/>
-                            </Fill>
-                        </Shape>
-                        <Shape x="0.25" y="0.25" name="Rectangle" id="1:2198">
-                            <Rectangle cornerRadiusTL="5" width="29.5" height="86.5" x="-0.25" y="-0.25" rotation="1.5707964" name="Path" id="1:2199"/>
-                            <Rectangle cornerRadiusTL="5" width="29.5" height="86.5" x="-0.75" y="-0.25" name="Path" id="1:2200"/>
-                            <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 3" id="1:2201">
-                                <SolidColor colorValue="70000000" name="Component" id="1:2202"/>
-                                <Feather strength="15" offsetY="25" name="Component" id="1:2203"/>
-                            </Fill>
-                            <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 2" id="1:2204">
-                                <SolidColor colorValue="FF583D0B" name="Component" id="1:2205"/>
-                                <Feather strength="5" offsetY="5" name="Component" id="1:2206"/>
-                            </Fill>
-                            <Fill name="Fill 3" id="1:2207">
-                                <SolidColor colorValue="FF2A2A2A" name="Component" id="1:2208"/>
-                            </Fill>
-                            <Fill blendModeValue="softLight" name="Fill 3" id="1:2209">
-                                <LinearGradient startX="0.25" startY="-43.5" endX="0.25" endY="43" opacity="0.47" name="Component" id="1:2210">
-                                    <GradientStop colorValue="FF000000" name="Component" id="1:2211"/>
-                                    <GradientStop position="1" name="Component" id="1:2212"/>
-                                    <GradientStop colorValue="FF818181" position="0.34761921" name="Component" id="1:2213"/>
-                                    <GradientStop colorValue="FFCACACA" position="0.72857159" name="Component" id="1:2214"/>
-                                </LinearGradient>
-                            </Fill>
-                            <Fill fillRule="clockwise" blendModeValue="overlay" name="Fill 5" id="1:2215">
-                                <LinearGradient startX="0.25" startY="43" endX="-0.25" endY="-43.5" name="Component" id="1:2216">
-                                    <GradientStop colorValue="FF000000" name="Component" id="1:2217"/>
-                                    <GradientStop position="1" name="Component" id="1:2218"/>
-                                </LinearGradient>
-                                <Feather strength="4" inner="true" name="Component" id="1:2219"/>
-                            </Fill>
-                        </Shape>
+                        <Node name="D PAD TOP" id="8:1171">
+                            <DataBindContext sourcePathIds="2:771-8:1121" propertyKey="13" converterId="8:1130" id="8:1172"/>
+                            <DataBindContext sourcePathIds="2:771-8:1123" propertyKey="14" converterId="8:1130" id="8:1173"/>
+                            <Shape x="0.25" y="0.25" name="Ellipse" locked="true" id="1:2178">
+                                <Ellipse width="20" height="20" name="Path" locked="true" id="1:2179"/>
+                                <Stroke thickness="15" blendModeValue="softLight" name="Stroke 1" locked="true" id="1:2180">
+                                    <LinearGradient startX="0.45729464" startY="14" endX="-0.25" endY="-14" name="Component" locked="true" id="1:2181">
+                                        <GradientStop name="Component" locked="true" id="1:2182"/>
+                                        <GradientStop colorValue="FF000000" position="1" name="Component" locked="true" id="1:2183"/>
+                                    </LinearGradient>
+                                    <Feather strength="1.5" name="Component" locked="true" id="1:2184"/>
+                                </Stroke>
+                                <Fill name="Fill 1" locked="true" id="1:2185">
+                                    <SolidColor colorValue="FF2A2A2A" name="Component" locked="true" id="1:2186"/>
+                                </Fill>
+                                <Fill fillRule="clockwise" blendModeValue="softLight" name="Fill 2" locked="true" id="1:2187">
+                                    <LinearGradient startX="-0.25" startY="-14" endY="14" name="Component" locked="true" id="1:2188">
+                                        <GradientStop colorValue="FF000000" name="Component" locked="true" id="1:2189"/>
+                                        <GradientStop position="0.99047631" name="Component" locked="true" id="1:2190"/>
+                                    </LinearGradient>
+                                    <Feather strength="4" inner="true" name="Component" locked="true" id="1:2191"/>
+                                </Fill>
+                                <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 4" locked="true" id="1:2192">
+                                    <SolidColor colorValue="FFCECECE" name="Component" locked="true" id="1:2193"/>
+                                    <Feather strength="2" offsetY="2" inner="true" name="Component" locked="true" id="1:2194"/>
+                                </Fill>
+                                <Fill fillRule="clockwise" blendModeValue="colorDodge" name="Fill 4" locked="true" id="1:2195">
+                                    <SolidColor colorValue="FF1B1B1B" name="Component" locked="true" id="1:2196"/>
+                                    <Feather strength="2" offsetY="-2" inner="true" name="Component" locked="true" id="1:2197"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="0.25" y="0.25" name="Rectangle" id="1:2198">
+                                <Rectangle cornerRadiusTL="5" width="29.5" height="86.5" x="-0.25" y="-0.25" rotation="1.5707964" name="Path" id="1:2199"/>
+                                <Rectangle cornerRadiusTL="5" width="29.5" height="86.5" x="-0.75" y="-0.25" name="Path" id="1:2200"/>
+                                <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 3" id="1:2201">
+                                    <SolidColor colorValue="70000000" name="Component" id="1:2202"/>
+                                    <Feather strength="15" offsetY="25" name="Component" id="1:2203"/>
+                                </Fill>
+                                <Fill fillRule="clockwise" blendModeValue="colorBurn" name="Fill 2" id="1:2204">
+                                    <SolidColor colorValue="FF583D0B" name="Component" id="1:2205"/>
+                                    <Feather strength="5" offsetY="5" name="Component" id="1:2206"/>
+                                </Fill>
+                                <Fill name="Fill 3" id="1:2207">
+                                    <SolidColor colorValue="FF2A2A2A" name="Component" id="1:2208"/>
+                                </Fill>
+                                <Fill blendModeValue="softLight" name="Fill 3" id="1:2209">
+                                    <LinearGradient startX="0.25" startY="-43.5" endX="0.25" endY="43" opacity="0.47" name="Component" id="1:2210">
+                                        <GradientStop colorValue="FF000000" name="Component" id="1:2211"/>
+                                        <GradientStop position="1" name="Component" id="1:2212"/>
+                                        <GradientStop colorValue="FF818181" position="0.34761921" name="Component" id="1:2213"/>
+                                        <GradientStop colorValue="FFCACACA" position="0.72857159" name="Component" id="1:2214"/>
+                                    </LinearGradient>
+                                </Fill>
+                                <Fill fillRule="clockwise" blendModeValue="overlay" name="Fill 5" id="1:2215">
+                                    <LinearGradient startX="0.25" startY="43" endX="-0.25" endY="-43.5" name="Component" id="1:2216">
+                                        <GradientStop colorValue="FF000000" name="Component" id="1:2217"/>
+                                        <GradientStop position="1" name="Component" id="1:2218"/>
+                                    </LinearGradient>
+                                    <Feather strength="4" inner="true" name="Component" id="1:2219"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
                         <Shape x="0.25" y="0.25" name="black" locked="true" id="1:2220">
                             <Rectangle cornerRadiusTL="5" width="30.693642" height="90" x="-0.25" y="-0.25" rotation="1.5707964" name="Path" locked="true" id="1:2221"/>
                             <Rectangle cornerRadiusTL="5" width="30.693642" height="90" x="-0.75" y="-0.25" name="Path" locked="true" id="1:2222"/>
@@ -269,7 +301,18 @@
                     <Shape x="5.25" y="89.25" rotation="-0.46101174" name="START hitbox" locked="true" id="1:2225">
                         <Rectangle cornerRadiusTL="15" width="45" height="10.619462" x="1.9073486e-06" y="7.5956309e-06" name="Path" locked="true" id="1:2226"/>
                     </Shape>
+                    <Shape x="5.25" y="89.25" rotation="-0.46101174" opacity="0" name="START SHADE" id="8:1153">
+                        <DataBindContext sourcePathIds="2:771-8:1117" propertyKey="18" converterId="8:1129" id="8:1154"/>
+                        <DataBindContext sourcePathIds="2:771-8:1117" propertyKey="16" converterId="8:1128" id="8:1155"/>
+                        <DataBindContext sourcePathIds="2:771-8:1117" propertyKey="17" converterId="8:1128" id="8:1156"/>
+                        <Rectangle cornerRadiusTL="15" width="45" height="10.619462" name="Path" id="8:1157"/>
+                        <Fill name="Fill 1" id="8:1158">
+                            <SolidColor colorValue="FF000000" name="Component" id="8:1159"/>
+                        </Fill>
+                    </Shape>
                     <Shape x="5.25" y="89.25" rotation="-0.46101174" name="START" locked="true" id="1:2227">
+                        <DataBindContext sourcePathIds="2:771-8:1117" propertyKey="16" converterId="8:1128" id="8:1160"/>
+                        <DataBindContext sourcePathIds="2:771-8:1117" propertyKey="17" converterId="8:1128" id="8:1161"/>
                         <Rectangle cornerRadiusTL="15" width="45" height="10.619462" x="1.9073486e-06" y="7.5956309e-06" name="Path" locked="true" id="1:2228"/>
                         <Stroke thickness="9" blendModeValue="softLight" name="Stroke 1" locked="true" id="1:2229">
                             <LinearGradient startX="-1.8659395" startY="9.156435" endX="4.3734832" endY="-8.8049059" name="Component" locked="true" id="1:2230">
@@ -299,7 +342,18 @@
                     <Shape x="-58.5" y="89.5" rotation="-0.46101174" name="SELECT HITBOX" locked="true" id="1:2246">
                         <Rectangle cornerRadiusTL="15" width="45" height="10.619462" x="1.9073486e-06" y="7.5956309e-06" name="Path" locked="true" id="1:2247"/>
                     </Shape>
+                    <Shape x="-58.5" y="89.5" rotation="-0.46101174" opacity="0" name="SELECT SHADE" id="8:1162">
+                        <DataBindContext sourcePathIds="2:771-8:1119" propertyKey="18" converterId="8:1129" id="8:1163"/>
+                        <DataBindContext sourcePathIds="2:771-8:1119" propertyKey="16" converterId="8:1128" id="8:1164"/>
+                        <DataBindContext sourcePathIds="2:771-8:1119" propertyKey="17" converterId="8:1128" id="8:1165"/>
+                        <Rectangle cornerRadiusTL="15" width="45" height="10.619462" name="Path" id="8:1166"/>
+                        <Fill name="Fill 1" id="8:1167">
+                            <SolidColor colorValue="FF000000" name="Component" id="8:1168"/>
+                        </Fill>
+                    </Shape>
                     <Shape x="-58.5" y="89.5" rotation="-0.46101174" name="SELECT" locked="true" id="1:2248">
+                        <DataBindContext sourcePathIds="2:771-8:1119" propertyKey="16" converterId="8:1128" id="8:1169"/>
+                        <DataBindContext sourcePathIds="2:771-8:1119" propertyKey="17" converterId="8:1128" id="8:1170"/>
                         <Rectangle cornerRadiusTL="15" width="45" height="10.619462" x="1.9073486e-06" y="7.5956309e-06" name="Path" locked="true" id="1:2249"/>
                         <Stroke thickness="9" blendModeValue="softLight" name="Stroke 1" locked="true" id="1:2250">
                             <LinearGradient startX="-1.8659395" startY="9.156435" endX="4.3734832" endY="-8.8049059" name="Component" locked="true" id="1:2251">
@@ -1803,187 +1857,190 @@
                                 </Node>
                             </Node>
                         </Node>
-                        <Node x="-1.3609086" y="-4.0143728e-05" scaleX="0.090908788" scaleY="0.090908788" name="JET" id="1:3139">
-                            <DataBindContext sourcePathIds="2:771-8:729" propertyKey="18" id="8:984"/>
-                            <DataBindContext sourcePathIds="2:771-8:603" propertyKey="15" id="8:611"/>
-                            <DataBindContext sourcePathIds="2:771-8:605" propertyKey="16" converterId="8:607" id="8:612"/>
-                            <Shape x="-0.60476065" y="10.711059" scaleX="3.5714438" scaleY="3.5714438" name="JET HITBOX" id="1:3140">
-                                <Rectangle width="71" height="67" name="Path" id="1:3141"/>
-                            </Shape>
-                            <Node x="79.400024" y="11.236938" name="RIGHT GUN" id="1:3142">
-                                <Shape x="9.75" y="6.5" name="Ellipse 6" id="1:3143">
-                                    <Ellipse width="10" height="49" name="Path" id="1:3144"/>
-                                    <Fill name="Fill 1" id="1:3145">
-                                        <SolidColor colorValue="FF000000" name="Component" id="1:3146"/>
-                                    </Fill>
+                        <Node name="JET BOB" id="8:1174">
+                            <DataBindContext sourcePathIds="2:771-8:1125" propertyKey="14" id="8:1175"/>
+                            <Node x="-1.3609086" y="-4.0143728e-05" scaleX="0.090908788" scaleY="0.090908788" name="JET" id="1:3139">
+                                <DataBindContext sourcePathIds="2:771-8:729" propertyKey="18" id="8:984"/>
+                                <DataBindContext sourcePathIds="2:771-8:603" propertyKey="15" id="8:611"/>
+                                <DataBindContext sourcePathIds="2:771-8:605" propertyKey="16" converterId="8:607" id="8:612"/>
+                                <Shape x="-0.60476065" y="10.711059" scaleX="3.5714438" scaleY="3.5714438" name="JET HITBOX" id="1:3140">
+                                    <Rectangle width="71" height="67" name="Path" id="1:3141"/>
                                 </Shape>
-                                <Shape x="-9.75" y="-6.5" name="Ellipse 5" id="1:3147">
-                                    <Ellipse width="10" height="49" name="Path" id="1:3148"/>
-                                    <Fill name="Fill 1" id="1:3149">
-                                        <SolidColor colorValue="FF000000" name="Component" id="1:3150"/>
-                                    </Fill>
-                                </Shape>
-                            </Node>
-                            <Node x="-73.849976" y="11.236938" name="LEFT GUN" id="1:3151">
-                                <Shape x="-9.5" y="6.5" name="Ellipse 4" id="1:3152">
-                                    <Ellipse width="10" height="49" name="Path" id="1:3153"/>
-                                    <Fill name="Fill 1" id="1:3154">
-                                        <SolidColor colorValue="FF000000" name="Component" id="1:3155"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="9.5" y="-6.5" name="Ellipse" id="1:3156">
-                                    <Ellipse width="10" height="49" name="Path" id="1:3157"/>
-                                    <Fill name="Fill 1" id="1:3158">
-                                        <SolidColor colorValue="FF000000" name="Component" id="1:3159"/>
-                                    </Fill>
-                                </Shape>
-                            </Node>
-                            <Shape x="-14.349976" y="-55.586792" name="Shape" id="1:3160">
-                                <PointsPath isClosed="true" isClockwise="false" x="28.5" rotation="-3.1415925" scaleX="1.0018319" scaleY="-1" name="Path 2" id="1:3161">
-                                    <StraightVertex y="2.4025019e-05" name="Component" id="1:3162"/>
-                                    <CubicMirroredVertex rotation="3.1415927" distance="4.9466381" x="-7.6743236" y="-12.366524" name="Component" id="1:3163"/>
-                                    <CubicMirroredVertex rotation="1.5707964" distance="3.7775979" x="-19.15189" y="6.5310903" name="Component" id="1:3164"/>
-                                    <StraightVertex x="-19.15189" y="40.384518" name="Component" id="1:3165"/>
-                                    <StraightVertex x="-27.34469" y="47.495274" name="Component" id="1:3166"/>
-                                    <StraightVertex x="-107.26351" y="77.793304" name="Component" id="1:3167"/>
-                                    <StraightVertex x="-109.11848" y="81.348686" name="Component" id="1:3168"/>
-                                    <StraightVertex x="-109.11848" y="99.743927" name="Component" id="1:3169"/>
-                                    <StraightVertex x="-16.060209" y="125.37753" name="Component" id="1:3170"/>
-                                    <StraightVertex x="-37.856377" y="143.6452" name="Component" id="1:3171"/>
-                                    <StraightVertex x="-37.856377" y="154.62051" name="Component" id="1:3172"/>
-                                    <StraightVertex x="-42.648426" y="158.41479" name="Component" id="1:3173"/>
-                                    <StraightVertex x="-45.894653" y="157.09383" name="Component" id="1:3174"/>
-                                    <StraightVertex x="-59.497837" y="164.66833" name="Component" id="1:3175"/>
-                                    <StraightVertex x="-61.198246" y="174.2524" name="Component" id="1:3176"/>
-                                    <StraightVertex x="-12.620961" y="193.84988" name="Component" id="1:3177"/>
-                                    <StraightVertex x="3.2623789" y="149.5193" name="Component" id="1:3178"/>
-                                </PointsPath>
-                                <PointsPath isClosed="true" isClockwise="false" name="Path" id="1:3179">
-                                    <StraightVertex y="2.4025019e-05" name="Component" id="1:3180"/>
-                                    <CubicMirroredVertex rotation="3.1415927" distance="4.9466381" x="-7.6743236" y="-12.366524" name="Component" id="1:3181"/>
-                                    <CubicMirroredVertex rotation="1.5707964" distance="3.7775979" x="-19.15189" y="6.5310903" name="Component" id="1:3182"/>
-                                    <StraightVertex x="-19.15189" y="40.384518" name="Component" id="1:3183"/>
-                                    <StraightVertex x="-27.34469" y="47.495274" name="Component" id="1:3184"/>
-                                    <StraightVertex x="-107.26351" y="77.793304" name="Component" id="1:3185"/>
-                                    <StraightVertex x="-109.11848" y="81.348686" name="Component" id="1:3186"/>
-                                    <StraightVertex x="-109.11848" y="99.743927" name="Component" id="1:3187"/>
-                                    <StraightVertex x="-16.060209" y="125.37753" name="Component" id="1:3188"/>
-                                    <StraightVertex x="-37.856377" y="143.6452" name="Component" id="1:3189"/>
-                                    <StraightVertex x="-37.856377" y="154.62051" name="Component" id="1:3190"/>
-                                    <StraightVertex x="-42.648426" y="158.41479" name="Component" id="1:3191"/>
-                                    <StraightVertex x="-45.894653" y="157.09383" name="Component" id="1:3192"/>
-                                    <StraightVertex x="-59.497837" y="164.66833" name="Component" id="1:3193"/>
-                                    <StraightVertex x="-61.198246" y="174.2524" name="Component" id="1:3194"/>
-                                    <StraightVertex x="-12.620961" y="193.84988" name="Component" id="1:3195"/>
-                                    <StraightVertex x="3.2623789" y="149.5193" name="Component" id="1:3196"/>
-                                </PointsPath>
-                                <Fill name="Fill 1" id="1:3197">
-                                    <SolidColor colorValue="FF000000" name="Component" id="1:3198"/>
-                                </Fill>
-                            </Shape>
-                            <Shape x="4" y="-41.5" scaleX="0.56969815" scaleY="0.80000001" name="Custom Shape 2" id="1:3199">
-                                <PointsPath isClosed="true" name="Path" id="1:3200">
-                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="8.0081291" outDistance="8.0081291" x="-5.0920877" y="-120.95368" name="Component" id="1:3201"/>
-                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="67.378738" outRotation="1.5707964" outDistance="51.88163" x="15.567039" y="-0.00029207615" name="Component" id="1:3202"/>
-                                    <CubicMirroredVertex rotation="1.9420018" distance="5.2908449" x="12.468809" y="110.87169" name="Component" id="1:3203"/>
-                                    <CubicDetachedVertex inRotation="0.16670044" inDistance="4.4996705" outRotation="3.0765407" outDistance="5.4407678" y="119" name="Component" id="1:3204"/>
-                                    <CubicMirroredVertex rotation="-1.8732224" distance="5.9763741" x="-12.03336" y="109.8768" name="Component" id="1:3205"/>
-                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="48.108418" outRotation="-1.5707964" outDistance="67.378738" x="-14.5" name="Component" id="1:3206"/>
-                                </PointsPath>
-                                <Fill name="Fill 1" id="1:3207">
-                                    <SolidColor colorValue="FF353E1A" name="Component" id="1:3208"/>
-                                </Fill>
-                            </Shape>
-                            <Shape x="0.15002441" y="-16.263062" name="Custom Shape" id="1:3209">
-                                <PointsPath isClosed="true" name="Path" id="1:3210">
-                                    <CubicDetachedVertex inRotation="3.1415927" inDistance="8.0081291" outDistance="8.0081291" y="-122" name="Component" id="1:3211"/>
-                                    <CubicDetachedVertex inRotation="-1.5707964" inDistance="67.378738" outRotation="1.5707964" outDistance="51.88163" x="14.5" name="Component" id="1:3212"/>
-                                    <CubicMirroredVertex rotation="1.9420018" distance="5.2908449" x="12.468809" y="110.87169" name="Component" id="1:3213"/>
-                                    <CubicDetachedVertex inRotation="0.16670044" inDistance="4.4996705" outRotation="3.0765407" outDistance="5.4407678" y="119" name="Component" id="1:3214"/>
-                                    <CubicMirroredVertex rotation="-1.8732224" distance="5.9763741" x="-12.03336" y="109.8768" name="Component" id="1:3215"/>
-                                    <CubicDetachedVertex inRotation="1.5707964" inDistance="48.108418" outRotation="-1.5707964" outDistance="67.378738" x="-14.5" name="Component" id="1:3216"/>
-                                </PointsPath>
-                                <Fill name="Fill 1" id="1:3217">
-                                    <SolidColor colorValue="FF000000" name="Component" id="1:3218"/>
-                                </Fill>
-                            </Shape>
-                            <Shape x="1" y="88.5" scaleX="3.5714438" scaleY="3.5714438" name="Custom Shape 2" id="1:3219">
-                                <PointsPath isClosed="true" name="Path" id="1:3220">
-                                    <StraightVertex x="-3.5" y="-1" name="Component" id="1:3221"/>
-                                    <StraightVertex x="3.5" y="2" name="Component" id="1:3222"/>
-                                    <StraightVertex x="3.5" y="3.690768" name="Component" id="1:3223"/>
-                                    <StraightVertex x="-3.5" y="0.69076806" name="Component" id="1:3224"/>
-                                </PointsPath>
-                                <Fill blendModeValue="overlay" name="Fill 1" id="1:3225">
-                                    <SolidColor colorValue="CCFBFBFB" name="Component" id="1:3226"/>
-                                </Fill>
-                                <ClippingShape sourceId="1:3237" id="1:3227"/>
-                            </Shape>
-                            <Shape x="1" y="88.5" scaleX="3.5714438" scaleY="3.5714438" name="Custom Shape" id="1:3228">
-                                <PointsPath isClosed="true" name="Path" id="1:3229">
-                                    <StraightVertex x="-3.5" y="-1" name="Component" id="1:3230"/>
-                                    <StraightVertex x="3.5" y="2" name="Component" id="1:3231"/>
-                                    <StraightVertex x="3.5" y="3.690768" name="Component" id="1:3232"/>
-                                    <StraightVertex x="-3.5" y="0.69076806" name="Component" id="1:3233"/>
-                                </PointsPath>
-                                <Fill blendModeValue="overlay" name="Fill 1" id="1:3234">
-                                    <SolidColor colorValue="CCFBFBFB" name="Component" id="1:3235"/>
-                                </Fill>
-                                <ClippingShape sourceId="1:3237" id="1:3236"/>
-                            </Shape>
-                            <Node y="117" scaleX="1.3483063" scaleY="1.3483063" opacity="0.2" name="JET BURST" id="1:3237">
-                                <Shape x="-2.2478027" y="-11.116638" scaleX="0.40000001" scaleY="0.40000001" name="Custom Shape 5" id="1:3238">
-                                    <PointsPath isClockwise="false" name="Path" id="1:3239">
-                                        <StraightVertex x="-0.98754883" y="-0.86929321" name="Component" id="1:3240"/>
-                                        <CubicMirroredVertex rotation="1.4412645" distance="8.483777" x="-4.0106201" y="19.154594" name="Component" id="1:3241"/>
-                                        <CubicMirroredVertex rotation="-0.52645934" distance="1.2871653" x="2.5" y="28.921434" name="Component" id="1:3242"/>
-                                        <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="7.0541286" y="20.746695" name="Component" id="1:3243"/>
-                                        <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="13.998203" y="13.332938" name="Component" id="1:3244"/>
-                                        <StraightVertex x="9.5249138" y="-0.86929321" name="Component" id="1:3245"/>
+                                <Node x="79.400024" y="11.236938" name="RIGHT GUN" id="1:3142">
+                                    <Shape x="9.75" y="6.5" name="Ellipse 6" id="1:3143">
+                                        <Ellipse width="10" height="49" name="Path" id="1:3144"/>
+                                        <Fill name="Fill 1" id="1:3145">
+                                            <SolidColor colorValue="FF000000" name="Component" id="1:3146"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="-9.75" y="-6.5" name="Ellipse 5" id="1:3147">
+                                        <Ellipse width="10" height="49" name="Path" id="1:3148"/>
+                                        <Fill name="Fill 1" id="1:3149">
+                                            <SolidColor colorValue="FF000000" name="Component" id="1:3150"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                                <Node x="-73.849976" y="11.236938" name="LEFT GUN" id="1:3151">
+                                    <Shape x="-9.5" y="6.5" name="Ellipse 4" id="1:3152">
+                                        <Ellipse width="10" height="49" name="Path" id="1:3153"/>
+                                        <Fill name="Fill 1" id="1:3154">
+                                            <SolidColor colorValue="FF000000" name="Component" id="1:3155"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="9.5" y="-6.5" name="Ellipse" id="1:3156">
+                                        <Ellipse width="10" height="49" name="Path" id="1:3157"/>
+                                        <Fill name="Fill 1" id="1:3158">
+                                            <SolidColor colorValue="FF000000" name="Component" id="1:3159"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                                <Shape x="-14.349976" y="-55.586792" name="Shape" id="1:3160">
+                                    <PointsPath isClosed="true" isClockwise="false" x="28.5" rotation="-3.1415925" scaleX="1.0018319" scaleY="-1" name="Path 2" id="1:3161">
+                                        <StraightVertex y="2.4025019e-05" name="Component" id="1:3162"/>
+                                        <CubicMirroredVertex rotation="3.1415927" distance="4.9466381" x="-7.6743236" y="-12.366524" name="Component" id="1:3163"/>
+                                        <CubicMirroredVertex rotation="1.5707964" distance="3.7775979" x="-19.15189" y="6.5310903" name="Component" id="1:3164"/>
+                                        <StraightVertex x="-19.15189" y="40.384518" name="Component" id="1:3165"/>
+                                        <StraightVertex x="-27.34469" y="47.495274" name="Component" id="1:3166"/>
+                                        <StraightVertex x="-107.26351" y="77.793304" name="Component" id="1:3167"/>
+                                        <StraightVertex x="-109.11848" y="81.348686" name="Component" id="1:3168"/>
+                                        <StraightVertex x="-109.11848" y="99.743927" name="Component" id="1:3169"/>
+                                        <StraightVertex x="-16.060209" y="125.37753" name="Component" id="1:3170"/>
+                                        <StraightVertex x="-37.856377" y="143.6452" name="Component" id="1:3171"/>
+                                        <StraightVertex x="-37.856377" y="154.62051" name="Component" id="1:3172"/>
+                                        <StraightVertex x="-42.648426" y="158.41479" name="Component" id="1:3173"/>
+                                        <StraightVertex x="-45.894653" y="157.09383" name="Component" id="1:3174"/>
+                                        <StraightVertex x="-59.497837" y="164.66833" name="Component" id="1:3175"/>
+                                        <StraightVertex x="-61.198246" y="174.2524" name="Component" id="1:3176"/>
+                                        <StraightVertex x="-12.620961" y="193.84988" name="Component" id="1:3177"/>
+                                        <StraightVertex x="3.2623789" y="149.5193" name="Component" id="1:3178"/>
                                     </PointsPath>
-                                    <Fill name="Fill 2" id="1:3246">
-                                        <SolidColor colorValue="FFF5D034" name="Component" id="1:3247"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="-3.7478027" y="-11.116638" scaleX="0.60000002" scaleY="0.60000002" name="Custom Shape 4" id="1:3248">
-                                    <PointsPath isClockwise="false" name="Path" id="1:3249">
-                                        <StraightVertex x="1.8416718" y="-0.57943237" name="Component" id="1:3250"/>
-                                        <CubicMirroredVertex rotation="1.4412645" distance="8.483777" x="-1.6961292" y="16.476522" name="Component" id="1:3251"/>
-                                        <CubicMirroredVertex rotation="-0.52645934" distance="1.2871653" x="4.1667042" y="29.568203" name="Component" id="1:3252"/>
-                                        <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="7.0541286" y="20.746695" name="Component" id="1:3253"/>
-                                        <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="13.998203" y="13.332938" name="Component" id="1:3254"/>
-                                        <StraightVertex x="8.8499804" y="-0.57951456" name="Component" id="1:3255"/>
+                                    <PointsPath isClosed="true" isClockwise="false" name="Path" id="1:3179">
+                                        <StraightVertex y="2.4025019e-05" name="Component" id="1:3180"/>
+                                        <CubicMirroredVertex rotation="3.1415927" distance="4.9466381" x="-7.6743236" y="-12.366524" name="Component" id="1:3181"/>
+                                        <CubicMirroredVertex rotation="1.5707964" distance="3.7775979" x="-19.15189" y="6.5310903" name="Component" id="1:3182"/>
+                                        <StraightVertex x="-19.15189" y="40.384518" name="Component" id="1:3183"/>
+                                        <StraightVertex x="-27.34469" y="47.495274" name="Component" id="1:3184"/>
+                                        <StraightVertex x="-107.26351" y="77.793304" name="Component" id="1:3185"/>
+                                        <StraightVertex x="-109.11848" y="81.348686" name="Component" id="1:3186"/>
+                                        <StraightVertex x="-109.11848" y="99.743927" name="Component" id="1:3187"/>
+                                        <StraightVertex x="-16.060209" y="125.37753" name="Component" id="1:3188"/>
+                                        <StraightVertex x="-37.856377" y="143.6452" name="Component" id="1:3189"/>
+                                        <StraightVertex x="-37.856377" y="154.62051" name="Component" id="1:3190"/>
+                                        <StraightVertex x="-42.648426" y="158.41479" name="Component" id="1:3191"/>
+                                        <StraightVertex x="-45.894653" y="157.09383" name="Component" id="1:3192"/>
+                                        <StraightVertex x="-59.497837" y="164.66833" name="Component" id="1:3193"/>
+                                        <StraightVertex x="-61.198246" y="174.2524" name="Component" id="1:3194"/>
+                                        <StraightVertex x="-12.620961" y="193.84988" name="Component" id="1:3195"/>
+                                        <StraightVertex x="3.2623789" y="149.5193" name="Component" id="1:3196"/>
                                     </PointsPath>
-                                    <Fill name="Fill 2" id="1:3256">
-                                        <SolidColor colorValue="FFF3B81E" name="Component" id="1:3257"/>
+                                    <Fill name="Fill 1" id="1:3197">
+                                        <SolidColor colorValue="FF000000" name="Component" id="1:3198"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="-3.7478027" y="-11.116638" scaleX="0.60000002" scaleY="0.60000002" name="Custom Shape 2" id="1:3258">
-                                    <PointsPath isClockwise="false" name="Path" id="1:3259">
-                                        <StraightVertex x="0.91039616" y="-1.1592797" name="Component" id="1:3260"/>
-                                        <CubicMirroredVertex rotation="1.4588019" distance="12.818831" x="-3.2915881" y="17.698954" name="Component" id="1:3261"/>
-                                        <CubicMirroredVertex rotation="-1.2384024" distance="0.95668751" x="6.5993743" y="34.487259" name="Component" id="1:3262"/>
-                                        <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="8.6780853" y="23.709179" name="Component" id="1:3263"/>
-                                        <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="17.275021" y="14.814184" name="Component" id="1:3264"/>
-                                        <StraightVertex x="12.118095" y="-1.159362" name="Component" id="1:3265"/>
+                                <Shape x="4" y="-41.5" scaleX="0.56969815" scaleY="0.80000001" name="Custom Shape 2" id="1:3199">
+                                    <PointsPath isClosed="true" name="Path" id="1:3200">
+                                        <CubicDetachedVertex inRotation="3.1415927" inDistance="8.0081291" outDistance="8.0081291" x="-5.0920877" y="-120.95368" name="Component" id="1:3201"/>
+                                        <CubicDetachedVertex inRotation="-1.5707964" inDistance="67.378738" outRotation="1.5707964" outDistance="51.88163" x="15.567039" y="-0.00029207615" name="Component" id="1:3202"/>
+                                        <CubicMirroredVertex rotation="1.9420018" distance="5.2908449" x="12.468809" y="110.87169" name="Component" id="1:3203"/>
+                                        <CubicDetachedVertex inRotation="0.16670044" inDistance="4.4996705" outRotation="3.0765407" outDistance="5.4407678" y="119" name="Component" id="1:3204"/>
+                                        <CubicMirroredVertex rotation="-1.8732224" distance="5.9763741" x="-12.03336" y="109.8768" name="Component" id="1:3205"/>
+                                        <CubicDetachedVertex inRotation="1.5707964" inDistance="48.108418" outRotation="-1.5707964" outDistance="67.378738" x="-14.5" name="Component" id="1:3206"/>
                                     </PointsPath>
-                                    <Fill name="Fill 1" id="1:3266">
-                                        <SolidColor colorValue="FFFF0000" name="Component" id="1:3267"/>
+                                    <Fill name="Fill 1" id="1:3207">
+                                        <SolidColor colorValue="FF353E1A" name="Component" id="1:3208"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="-4.7478027" y="-11.116638" scaleX="0.80000001" scaleY="0.80000001" name="Custom Shape" id="1:3268">
-                                    <PointsPath isClockwise="false" name="Path" id="1:3269">
-                                        <StraightVertex x="0.13745117" y="-1.159362" name="Component" id="1:3270"/>
-                                        <CubicMirroredVertex rotation="1.4091128" distance="10.883709" x="-3.7617025" y="15.315735" name="Component" id="1:3271"/>
-                                        <CubicMirroredVertex rotation="-1.2384024" distance="0.95668751" x="9.21521" y="28.819092" name="Component" id="1:3272"/>
-                                        <CubicMirroredVertex rotation="-1.3844436" distance="5.000926" x="7.9665151" y="23.000427" name="Component" id="1:3273"/>
-                                        <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="16.122332" y="11.980101" name="Component" id="1:3274"/>
-                                        <StraightVertex x="12.118095" y="-1.159362" name="Component" id="1:3275"/>
+                                <Shape x="0.15002441" y="-16.263062" name="Custom Shape" id="1:3209">
+                                    <PointsPath isClosed="true" name="Path" id="1:3210">
+                                        <CubicDetachedVertex inRotation="3.1415927" inDistance="8.0081291" outDistance="8.0081291" y="-122" name="Component" id="1:3211"/>
+                                        <CubicDetachedVertex inRotation="-1.5707964" inDistance="67.378738" outRotation="1.5707964" outDistance="51.88163" x="14.5" name="Component" id="1:3212"/>
+                                        <CubicMirroredVertex rotation="1.9420018" distance="5.2908449" x="12.468809" y="110.87169" name="Component" id="1:3213"/>
+                                        <CubicDetachedVertex inRotation="0.16670044" inDistance="4.4996705" outRotation="3.0765407" outDistance="5.4407678" y="119" name="Component" id="1:3214"/>
+                                        <CubicMirroredVertex rotation="-1.8732224" distance="5.9763741" x="-12.03336" y="109.8768" name="Component" id="1:3215"/>
+                                        <CubicDetachedVertex inRotation="1.5707964" inDistance="48.108418" outRotation="-1.5707964" outDistance="67.378738" x="-14.5" name="Component" id="1:3216"/>
                                     </PointsPath>
-                                    <Fill name="Fill 1" id="1:3276">
-                                        <SolidColor colorValue="FFFF7000" name="Component" id="1:3277"/>
+                                    <Fill name="Fill 1" id="1:3217">
+                                        <SolidColor colorValue="FF000000" name="Component" id="1:3218"/>
                                     </Fill>
                                 </Shape>
+                                <Shape x="1" y="88.5" scaleX="3.5714438" scaleY="3.5714438" name="Custom Shape 2" id="1:3219">
+                                    <PointsPath isClosed="true" name="Path" id="1:3220">
+                                        <StraightVertex x="-3.5" y="-1" name="Component" id="1:3221"/>
+                                        <StraightVertex x="3.5" y="2" name="Component" id="1:3222"/>
+                                        <StraightVertex x="3.5" y="3.690768" name="Component" id="1:3223"/>
+                                        <StraightVertex x="-3.5" y="0.69076806" name="Component" id="1:3224"/>
+                                    </PointsPath>
+                                    <Fill blendModeValue="overlay" name="Fill 1" id="1:3225">
+                                        <SolidColor colorValue="CCFBFBFB" name="Component" id="1:3226"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="1:3237" id="1:3227"/>
+                                </Shape>
+                                <Shape x="1" y="88.5" scaleX="3.5714438" scaleY="3.5714438" name="Custom Shape" id="1:3228">
+                                    <PointsPath isClosed="true" name="Path" id="1:3229">
+                                        <StraightVertex x="-3.5" y="-1" name="Component" id="1:3230"/>
+                                        <StraightVertex x="3.5" y="2" name="Component" id="1:3231"/>
+                                        <StraightVertex x="3.5" y="3.690768" name="Component" id="1:3232"/>
+                                        <StraightVertex x="-3.5" y="0.69076806" name="Component" id="1:3233"/>
+                                    </PointsPath>
+                                    <Fill blendModeValue="overlay" name="Fill 1" id="1:3234">
+                                        <SolidColor colorValue="CCFBFBFB" name="Component" id="1:3235"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="1:3237" id="1:3236"/>
+                                </Shape>
+                                <Node y="117" scaleX="1.3483063" scaleY="1.3483063" opacity="0.2" name="JET BURST" id="1:3237">
+                                    <Shape x="-2.2478027" y="-11.116638" scaleX="0.40000001" scaleY="0.40000001" name="Custom Shape 5" id="1:3238">
+                                        <PointsPath isClockwise="false" name="Path" id="1:3239">
+                                            <StraightVertex x="-0.98754883" y="-0.86929321" name="Component" id="1:3240"/>
+                                            <CubicMirroredVertex rotation="1.4412645" distance="8.483777" x="-4.0106201" y="19.154594" name="Component" id="1:3241"/>
+                                            <CubicMirroredVertex rotation="-0.52645934" distance="1.2871653" x="2.5" y="28.921434" name="Component" id="1:3242"/>
+                                            <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="7.0541286" y="20.746695" name="Component" id="1:3243"/>
+                                            <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="13.998203" y="13.332938" name="Component" id="1:3244"/>
+                                            <StraightVertex x="9.5249138" y="-0.86929321" name="Component" id="1:3245"/>
+                                        </PointsPath>
+                                        <Fill name="Fill 2" id="1:3246">
+                                            <SolidColor colorValue="FFF5D034" name="Component" id="1:3247"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="-3.7478027" y="-11.116638" scaleX="0.60000002" scaleY="0.60000002" name="Custom Shape 4" id="1:3248">
+                                        <PointsPath isClockwise="false" name="Path" id="1:3249">
+                                            <StraightVertex x="1.8416718" y="-0.57943237" name="Component" id="1:3250"/>
+                                            <CubicMirroredVertex rotation="1.4412645" distance="8.483777" x="-1.6961292" y="16.476522" name="Component" id="1:3251"/>
+                                            <CubicMirroredVertex rotation="-0.52645934" distance="1.2871653" x="4.1667042" y="29.568203" name="Component" id="1:3252"/>
+                                            <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="7.0541286" y="20.746695" name="Component" id="1:3253"/>
+                                            <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="13.998203" y="13.332938" name="Component" id="1:3254"/>
+                                            <StraightVertex x="8.8499804" y="-0.57951456" name="Component" id="1:3255"/>
+                                        </PointsPath>
+                                        <Fill name="Fill 2" id="1:3256">
+                                            <SolidColor colorValue="FFF3B81E" name="Component" id="1:3257"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="-3.7478027" y="-11.116638" scaleX="0.60000002" scaleY="0.60000002" name="Custom Shape 2" id="1:3258">
+                                        <PointsPath isClockwise="false" name="Path" id="1:3259">
+                                            <StraightVertex x="0.91039616" y="-1.1592797" name="Component" id="1:3260"/>
+                                            <CubicMirroredVertex rotation="1.4588019" distance="12.818831" x="-3.2915881" y="17.698954" name="Component" id="1:3261"/>
+                                            <CubicMirroredVertex rotation="-1.2384024" distance="0.95668751" x="6.5993743" y="34.487259" name="Component" id="1:3262"/>
+                                            <CubicMirroredVertex rotation="-0.88670421" distance="5.0112901" x="8.6780853" y="23.709179" name="Component" id="1:3263"/>
+                                            <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="17.275021" y="14.814184" name="Component" id="1:3264"/>
+                                            <StraightVertex x="12.118095" y="-1.159362" name="Component" id="1:3265"/>
+                                        </PointsPath>
+                                        <Fill name="Fill 1" id="1:3266">
+                                            <SolidColor colorValue="FFFF0000" name="Component" id="1:3267"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="-4.7478027" y="-11.116638" scaleX="0.80000001" scaleY="0.80000001" name="Custom Shape" id="1:3268">
+                                        <PointsPath isClockwise="false" name="Path" id="1:3269">
+                                            <StraightVertex x="0.13745117" y="-1.159362" name="Component" id="1:3270"/>
+                                            <CubicMirroredVertex rotation="1.4091128" distance="10.883709" x="-3.7617025" y="15.315735" name="Component" id="1:3271"/>
+                                            <CubicMirroredVertex rotation="-1.2384024" distance="0.95668751" x="9.21521" y="28.819092" name="Component" id="1:3272"/>
+                                            <CubicMirroredVertex rotation="-1.3844436" distance="5.000926" x="7.9665151" y="23.000427" name="Component" id="1:3273"/>
+                                            <CubicMirroredVertex rotation="-1.237038" distance="6.1616697" x="16.122332" y="11.980101" name="Component" id="1:3274"/>
+                                            <StraightVertex x="12.118095" y="-1.159362" name="Component" id="1:3275"/>
+                                        </PointsPath>
+                                        <Fill name="Fill 1" id="1:3276">
+                                            <SolidColor colorValue="FFFF7000" name="Component" id="1:3277"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
                             </Node>
                         </Node>
                         <ClippingShape sourceId="1:3478" id="1:3278"/>
@@ -3161,6 +3218,11 @@
             <StateMachineListenerSingle targetId="1:2618" name="HIT" id="1:5241"/>
             <StateMachineListenerSingle targetId="1:2581" name="HIT" id="1:5242"/>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2246" name="SELECT HITBOX" id="1:5261">
+                <ListenerViewModelChange id="8:1231">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1232">
+                        <DataBindContext sourcePathIds="2:771-8:1111" propertyKey="634" direction="true" id="8:1233"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:737">
                     <BindablePropertyBoolean propertyValue="true" id="8:738">
                         <DataBindContext sourcePathIds="2:771-8:715" propertyKey="634" direction="true" id="8:739"/>
@@ -3168,6 +3230,11 @@
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2225" name="START hitbox" id="1:5263">
+                <ListenerViewModelChange id="8:1220">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1221">
+                        <DataBindContext sourcePathIds="2:771-8:1109" propertyKey="634" direction="true" id="8:1222"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:740">
                     <BindablePropertyBoolean propertyValue="true" id="8:741">
                         <DataBindContext sourcePathIds="2:771-8:713" propertyKey="634" direction="true" id="8:742"/>
@@ -3219,6 +3286,11 @@
                 <ListenerViewModelChange id="1:5315"/>
             </StateMachineListenerSingle>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2170" name="top hitbox" id="1:5316">
+                <ListenerViewModelChange id="8:1176">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1177">
+                        <DataBindContext sourcePathIds="2:771-8:1101" propertyKey="634" direction="true" id="8:1178"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:761">
                     <BindablePropertyBoolean propertyValue="true" id="8:762">
                         <DataBindContext sourcePathIds="2:771-8:701" propertyKey="634" direction="true" id="8:763"/>
@@ -3226,6 +3298,11 @@
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2172" name="buttom hitbox " id="1:5318">
+                <ListenerViewModelChange id="8:1187">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1188">
+                        <DataBindContext sourcePathIds="2:771-8:1103" propertyKey="634" direction="true" id="8:1189"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:764">
                     <BindablePropertyBoolean propertyValue="true" id="8:765">
                         <DataBindContext sourcePathIds="2:771-8:703" propertyKey="634" direction="true" id="8:766"/>
@@ -3278,14 +3355,24 @@
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2120" name="A button" id="8:287">
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:1131" name="A button" id="8:287">
+                <ListenerViewModelChange id="8:1198">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1199">
+                        <DataBindContext sourcePathIds="2:771-8:1105" propertyKey="634" direction="true" id="8:1200"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:743">
                     <BindablePropertyBoolean propertyValue="true" id="8:744">
                         <DataBindContext sourcePathIds="2:771-8:709" propertyKey="634" direction="true" id="8:745"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2139" name="B button" id="8:291">
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:1142" name="B button" id="8:291">
+                <ListenerViewModelChange id="8:1209">
+                    <BindablePropertyBoolean propertyValue="true" id="8:1210">
+                        <DataBindContext sourcePathIds="2:771-8:1107" propertyKey="634" direction="true" id="8:1211"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
                 <ListenerViewModelChange id="8:746">
                     <BindablePropertyBoolean propertyValue="true" id="8:747">
                         <DataBindContext sourcePathIds="2:771-8:711" propertyKey="634" direction="true" id="8:748"/>
@@ -3449,6 +3536,90 @@
                 <ListenerViewModelChange id="8:865">
                     <BindablePropertyBoolean propertyValue="true" id="8:866">
                         <DataBindContext sourcePathIds="2:771-8:709" propertyKey="634" direction="true" id="8:867"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="1:2170" name="UP button released" id="8:1179">
+                <ListenerViewModelChange id="8:1180">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1181">
+                        <DataBindContext sourcePathIds="2:771-8:1101" propertyKey="634" direction="true" id="8:1182"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="1:2170" name="UP button left" id="8:1183">
+                <ListenerViewModelChange id="8:1184">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1185">
+                        <DataBindContext sourcePathIds="2:771-8:1101" propertyKey="634" direction="true" id="8:1186"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="1:2172" name="DOWN button released" id="8:1190">
+                <ListenerViewModelChange id="8:1191">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1192">
+                        <DataBindContext sourcePathIds="2:771-8:1103" propertyKey="634" direction="true" id="8:1193"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="1:2172" name="DOWN button left" id="8:1194">
+                <ListenerViewModelChange id="8:1195">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1196">
+                        <DataBindContext sourcePathIds="2:771-8:1103" propertyKey="634" direction="true" id="8:1197"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="8:1131" name="A button released" id="8:1201">
+                <ListenerViewModelChange id="8:1202">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1203">
+                        <DataBindContext sourcePathIds="2:771-8:1105" propertyKey="634" direction="true" id="8:1204"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="8:1131" name="A button left" id="8:1205">
+                <ListenerViewModelChange id="8:1206">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1207">
+                        <DataBindContext sourcePathIds="2:771-8:1105" propertyKey="634" direction="true" id="8:1208"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="8:1142" name="B button released" id="8:1212">
+                <ListenerViewModelChange id="8:1213">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1214">
+                        <DataBindContext sourcePathIds="2:771-8:1107" propertyKey="634" direction="true" id="8:1215"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="8:1142" name="B button left" id="8:1216">
+                <ListenerViewModelChange id="8:1217">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1218">
+                        <DataBindContext sourcePathIds="2:771-8:1107" propertyKey="634" direction="true" id="8:1219"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="1:2225" name="START button released" id="8:1223">
+                <ListenerViewModelChange id="8:1224">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1225">
+                        <DataBindContext sourcePathIds="2:771-8:1109" propertyKey="634" direction="true" id="8:1226"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="1:2225" name="START button left" id="8:1227">
+                <ListenerViewModelChange id="8:1228">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1229">
+                        <DataBindContext sourcePathIds="2:771-8:1109" propertyKey="634" direction="true" id="8:1230"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="up" targetId="1:2246" name="SELECT button released" id="8:1234">
+                <ListenerViewModelChange id="8:1235">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1236">
+                        <DataBindContext sourcePathIds="2:771-8:1111" propertyKey="634" direction="true" id="8:1237"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="exit" targetId="1:2246" name="SELECT button left" id="8:1238">
+                <ListenerViewModelChange id="8:1239">
+                    <BindablePropertyBoolean propertyValue="false" id="8:1240">
+                        <DataBindContext sourcePathIds="2:771-8:1111" propertyKey="634" direction="true" id="8:1241"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
@@ -6004,6 +6175,7 @@
     <ScriptAsset file="games/MemoryGrid.luau" folderPath="games" isModule="true" name="MemoryGrid" id="8:1006" codeFileId="0:89575"/>
     <ScriptAsset file="games/TileSlide.luau" folderPath="games" isModule="true" name="TileSlide" id="8:1007" codeFileId="0:94652"/>
     <ScriptAsset file="games/BounceBreaker.luau" folderPath="games" isModule="true" name="BounceBreaker" id="8:1008" codeFileId="0:102759"/>
+    <ScriptAsset file="ButtonMotion.luau" isModule="true" name="ButtonMotion" id="8:1242"/>
     <ScriptAsset file="GlobalSettings.luau" isModule="true" name="GlobalSettings" id="8:1009" codeFileId="0:110635"/>
     <ScriptAsset file="MainMenu.luau" isModule="true" name="MainMenu" id="8:1010" codeFileId="0:114816"/>
     <ScriptAsset file="ConsoleManager.luau" scriptProtocolValue="node" codeFileId="1:5675" name="ConsoleManager" id="1:16795"/>
@@ -6013,6 +6185,10 @@
     <DataConverterOperationValue operationValue="50" name="plus" id="1:46"/>
     <DataConverterOperationValue operationValue="50" operationType="subtract" name="minus" id="1:47"/>
     <DataConverterOperationValue operationType="multiply" operationValue="0.012" name="ROCK SPIN" id="8:51"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="0.9" name="ROUND BUTTON SIZE" id="8:1127"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="0.88" name="LONG BUTTON SIZE" id="8:1128"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="0.32" clampLower="true" name="BUTTON SHADE" id="8:1129"/>
+    <DataConverterOperationValue operationType="multiply" operationValue="1.7" name="PAD SHIFT" id="8:1130"/>
     <DataConverterOperationValue operationType="multiply" operationValue="0.090908788" name="JET SCALE" id="8:607"/>
     <DataConverterRangeMapper minInput="2" maxInput="3" minOutput="1" maxOutput="0" clampLower="true" clampUpper="true" name="ROW HAS VALUE" id="8:182"/>
     <DataConverterRangeMapper minInput="0" maxInput="3" minOutput="-104" maxOutput="112" name="SETTINGS ROW Y" id="8:52"/>
@@ -6025,6 +6201,19 @@
     </DataConverterGroup>
     <ViewModel defaultInstanceId="2:772" name="View Model 1" id="2:771">
         <ViewModelPropertyTrigger name="GameOver" id="7:1"/>
+        <ViewModelPropertyBoolean name="HOLD UP" id="8:1101"/>
+        <ViewModelPropertyBoolean name="HOLD DOWN" id="8:1103"/>
+        <ViewModelPropertyBoolean name="HOLD A" id="8:1105"/>
+        <ViewModelPropertyBoolean name="HOLD B" id="8:1107"/>
+        <ViewModelPropertyBoolean name="HOLD START" id="8:1109"/>
+        <ViewModelPropertyBoolean name="HOLD SELECT" id="8:1111"/>
+        <ViewModelPropertyNumber name="A DEPTH" id="8:1113"/>
+        <ViewModelPropertyNumber name="B DEPTH" id="8:1115"/>
+        <ViewModelPropertyNumber name="START DEPTH" id="8:1117"/>
+        <ViewModelPropertyNumber name="SELECT DEPTH" id="8:1119"/>
+        <ViewModelPropertyNumber name="PAD X" id="8:1121"/>
+        <ViewModelPropertyNumber name="PAD Y" id="8:1123"/>
+        <ViewModelPropertyNumber name="JET BOB" id="8:1125"/>
         <ViewModelPropertyBoolean name="PRESS UP" id="8:701"/>
         <ViewModelPropertyBoolean name="PRESS DOWN" id="8:703"/>
         <ViewModelPropertyBoolean name="PRESS LEFT" id="8:705"/>
@@ -6087,6 +6276,19 @@
             <ViewModelInstanceBoolean viewModelPropertyId="2:3062" id="2:3063"/>
             <ViewModelInstanceTrigger viewModelPropertyId="2:4752" id="2:4753"/>
             <ViewModelInstanceTrigger viewModelPropertyId="7:1" id="7:6"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1101" id="8:1102"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1103" id="8:1104"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1105" id="8:1106"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1107" id="8:1108"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1109" id="8:1110"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1111" id="8:1112"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1113" id="8:1114"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1115" id="8:1116"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1117" id="8:1118"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1119" id="8:1120"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1121" id="8:1122"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1123" id="8:1124"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:1125" id="8:1126"/>
             <ViewModelInstanceBoolean viewModelPropertyId="8:701" id="8:702"/>
             <ViewModelInstanceBoolean viewModelPropertyId="8:703" id="8:704"/>
             <ViewModelInstanceBoolean viewModelPropertyId="8:705" id="8:706"/>

@@ -22,14 +22,19 @@ local FALL_SPEED = { 240, 640 }
 local WAVE_GAP = { 1.4, 0.7 }
 
 -- Milliseconds the jet takes to change lane.
-local JET_MOVE_MS = { 250, 120 }
+local JET_MOVE_MS = { 280, 140 }
 
 -- ── Jet feel ────────────────────────────────────────────────
 -- The jet is pulled to its lane by a spring, so it speeds up, slows
--- down and can change its mind halfway.
+-- down and can change its mind halfway. The spring's own target
+-- glides across, so the jet eases into a move instead of jerking.
 
 -- 1 stops dead on the lane. Lower drifts past it and settles back.
-local JET_DAMPING = 0.78
+local JET_DAMPING = 0.82
+
+-- How quickly that target glides, compared with the spring. Lower is a
+-- softer start.
+local JET_EASE = 2.2
 
 -- How far the jet leans into a one lane move, in degrees, and the most
 -- it can ever lean.
@@ -37,10 +42,23 @@ local JET_LEAN = 20
 local JET_MAX_LEAN = 28
 
 -- How quickly it leans over and levels out. Lower feels heavier.
-local JET_LEAN_RATE = 18
+local JET_LEAN_RATE = 20
+
+-- 1 levels out dead flat. Lower rocks a touch the other way first.
+local JET_LEAN_DAMPING = 0.7
 
 -- How much narrower the jet looks at full lean, as if it rolled.
 local JET_ROLL = 0.22
+
+-- The jet floats a little even in a straight line. Looks only: hits
+-- are checked without it.
+local JET_BOB = 1.3
+local JET_BOB_SECONDS = 1.9
+local JET_SWAY = 1.6
+local JET_SWAY_SECONDS = 2.7
+
+-- How far it sinks back in a full lean.
+local JET_TURN_DIP = 1.6
 
 -- What the DIFFICULTY setting does to rock speed and wave rate.
 local DIFFICULTY_PACE = { 0.75, 1, 1.25 }
@@ -98,12 +116,18 @@ type JetBlitz = {
   jetPosition: number,
   jetVelocity: number,
   jetLean: number,
+  jetLeanVelocity: number,
+  -- Where the spring is pulling to right now.
+  jetAim: number,
+  -- Runs on for the floating.
+  jetClock: number,
 
   score: Property<number>?,
   jetLoc: Property<number>?,
   jetPositionProperty: Property<number>?,
   jetTilt: Property<number>?,
   jetWidth: Property<number>?,
+  jetBob: Property<number>?,
   -- 1 while the jet's artwork is on show, otherwise 0.
   jetVisible: Property<number>?,
 }
@@ -233,7 +257,12 @@ local function showJet(self: JetBlitz)
     math.min(JET_MAX_LEAN, self.jetLean * JET_LEAN)
   )
   setNumber(self.jetPositionProperty, self.jetPosition)
-  setNumber(self.jetTilt, math.rad(degrees))
+  local full = math.pi * 2
+  local sway = math.sin(self.jetClock / JET_SWAY_SECONDS * full) * JET_SWAY
+  local bob = math.sin(self.jetClock / JET_BOB_SECONDS * full) * JET_BOB
+  local dip = math.min(math.abs(self.jetLean), 1) * JET_TURN_DIP
+  setNumber(self.jetTilt, math.rad(degrees + sway))
+  setNumber(self.jetBob, bob + dip)
   setNumber(
     self.jetWidth,
     1 - JET_ROLL * math.abs(degrees) / JET_MAX_LEAN
@@ -244,6 +273,9 @@ local function centerJet(self: JetBlitz)
   self.jetPosition = 0
   self.jetVelocity = 0
   self.jetLean = 0
+  self.jetLeanVelocity = 0
+  self.jetAim = 0
+  self.jetClock = 0
   showJet(self)
 end
 
@@ -261,14 +293,20 @@ local function moveJet(self: JetBlitz, seconds: number): number
   -- Small steps, so it flies the same at any frame rate.
   local steps = math.max(1, math.ceil(seconds * 240))
   local dt = seconds / steps
+  self.jetClock += seconds
   for _ = 1, steps do
-    local pull = (target - self.jetPosition) * stiffness * stiffness
+    self.jetAim += (target - self.jetAim)
+      * math.min(stiffness * JET_EASE * dt, 1)
+    local pull = (self.jetAim - self.jetPosition) * stiffness * stiffness
     local drag = 2 * JET_DAMPING * stiffness * self.jetVelocity
     self.jetVelocity += (pull - drag) * dt
     self.jetPosition += self.jetVelocity * dt
 
     local lean = self.jetVelocity / laneSpeed
-    self.jetLean += (lean - self.jetLean) * math.min(JET_LEAN_RATE * dt, 1)
+    local leanPull = (lean - self.jetLean) * JET_LEAN_RATE * JET_LEAN_RATE
+    local leanDrag = 2 * JET_LEAN_DAMPING * JET_LEAN_RATE * self.jetLeanVelocity
+    self.jetLeanVelocity += (leanPull - leanDrag) * dt
+    self.jetLean += self.jetLeanVelocity * dt
   end
 
   showJet(self)
@@ -338,11 +376,15 @@ local function create(): Console.Game
       jetPosition = 0,
       jetVelocity = 0,
       jetLean = 0,
+      jetLeanVelocity = 0,
+      jetAim = 0,
+      jetClock = 0,
       score = vm:getNumber('SCORE'),
       jetLoc = vm:getNumber('JET LOC'),
       jetPositionProperty = vm:getNumber('JET POSITION'),
       jetTilt = vm:getNumber('JET TILT'),
       jetWidth = vm:getNumber('JET WIDTH'),
+      jetBob = vm:getNumber('JET BOB'),
       jetVisible = vm:getNumber('JET VISIBLE'),
     }
     round = self
