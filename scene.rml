@@ -668,6 +668,15 @@
                         </Node>
                     </Node>
                     <Node x="5.8322163" y="43.632973" scaleX="0.32467562" scaleY="0.32467562" opacity="0" name="MENU TXT" id="1:2544">
+                        <Shape x="0" y="-60" name="START HITBOX" id="8:189">
+                            <Rectangle width="300" height="56" name="Path" id="8:192"/>
+                        </Shape>
+                        <Shape x="0" y="-2" name="SETTINGS HITBOX" id="8:190">
+                            <Rectangle width="300" height="56" name="Path" id="8:193"/>
+                        </Shape>
+                        <Shape x="0" y="57" name="EXIT HITBOX" id="8:191">
+                            <Rectangle width="300" height="56" name="Path" id="8:194"/>
+                        </Shape>
                         <Text fitFontSizeResizesBox="false" x="-144.62512" y="-408.33643" name="GAME NAME" id="1:2545">
                             <TextStylePaint fontSize="54" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="1:2546">
                                 <Fill name="Fill 1" id="1:2547">
@@ -718,6 +727,134 @@
                             </TextStylePaint>
                             <TextValueRun styleId="1:2573" text="EXIT" name="Run 1" id="1:2576"/>
                         </Text>
+                    </Node>
+                    <Node x="-0.83" y="1.2" scaleX="0" scaleY="0" name="SETTINGS GROUP" id="8:102">
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="0" y="-212" name="SETTINGS" id="8:151">
+                            <TextStylePaint fontSize="66" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:150">
+                                <Fill name="Fill 1" id="8:152">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:153"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:150" text="SETTINGS" name="Run 1" id="8:154"/>
+                        </Text>
+                        <Shape x="0" y="-162" name="LINE TOP" id="8:157">
+                            <Rectangle width="540" height="6" name="Path" id="8:158"/>
+                            <Fill name="Fill 1" id="8:155">
+                                <SolidColor colorValue="FF191D0B" name="Component" id="8:156"/>
+                            </Fill>
+                        </Shape>
+                        <Text originX="0" originY="0.5" x="-262" y="-104" name="DIFFICULTY" id="8:104">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:103">
+                                <Fill name="Fill 1" id="8:105">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:106"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:103" text="DIFFICULTY" name="Run 1" id="8:107"/>
+                        </Text>
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="150" y="-104" name="DIFFICULTY TEXT" id="8:110">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:108">
+                                <Fill name="Fill 1" id="8:111">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:112"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:108" text="---" name="Run 1" id="8:113">
+                                <DataBindContext sourcePathIds="2:771-8:15" propertyKey="268" id="8:109"/>
+                            </TextValueRun>
+                        </Text>
+                        <Text originX="0" originY="0.5" x="-262" y="-32" name="SPEED UP" id="8:115">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:114">
+                                <Fill name="Fill 1" id="8:116">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:117"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:114" text="SPEED UP" name="Run 1" id="8:118"/>
+                        </Text>
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="150" y="-32" name="SPEED UP TEXT" id="8:121">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:119">
+                                <Fill name="Fill 1" id="8:122">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:123"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:119" text="---" name="Run 1" id="8:124">
+                                <DataBindContext sourcePathIds="2:771-8:17" propertyKey="268" id="8:120"/>
+                            </TextValueRun>
+                        </Text>
+                        <Text originX="0" originY="0.5" x="-262" y="40" name="SCREEN" id="8:126">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:125">
+                                <Fill name="Fill 1" id="8:127">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:128"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:125" text="SCREEN" name="Run 1" id="8:129"/>
+                        </Text>
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="150" y="40" name="SCREEN TEXT" id="8:132">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:130">
+                                <Fill name="Fill 1" id="8:133">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:134"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:130" text="---" name="Run 1" id="8:135">
+                                <DataBindContext sourcePathIds="2:771-8:19" propertyKey="268" id="8:131"/>
+                            </TextValueRun>
+                        </Text>
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="0" y="112" name="BACK" id="8:137">
+                            <TextStylePaint fontSize="42" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:136">
+                                <Fill name="Fill 1" id="8:138">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:139"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:136" text="BACK" name="Run 1" id="8:140"/>
+                        </Text>
+                        <Text alignValue="center" originX="0.5" originY="0.5" x="0" y="222" name="HINT" id="8:160">
+                            <TextStylePaint fontSize="28" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:159">
+                                <Fill name="Fill 1" id="8:161">
+                                    <SolidColor colorValue="FF000000" name="Component" id="8:162"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="8:159" text="A CHANGE    B BACK" name="Run 1" id="8:163"/>
+                        </Text>
+                        <Shape x="0" y="176" name="LINE BOTTOM" id="8:166">
+                            <Rectangle width="540" height="6" name="Path" id="8:167"/>
+                            <Fill name="Fill 1" id="8:164">
+                                <SolidColor colorValue="FF191D0B" name="Component" id="8:165"/>
+                            </Fill>
+                        </Shape>
+                        <Node y="-104" name="ROW HIGHLIGHT" id="8:168">
+                            <DataBindContext sourcePathIds="2:771-8:9" propertyKey="14" converterId="8:52" id="8:169"/>
+                            <Node name="VALUE ARROWS" id="8:149">
+                                <DataBindContext sourcePathIds="2:771-8:9" propertyKey="18" converterId="8:182" id="8:183"/>
+                                <Shape x="30" y="0" name="ARROW" id="8:170">
+                                    <Triangle width="22" height="22" rotation="-1.5707964" name="Path" id="8:171"/>
+                                    <Fill name="Fill 1" id="8:172">
+                                        <SolidColor colorValue="FF000000" name="Component" id="8:173"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape x="270" y="0" name="ARROW" id="8:174">
+                                    <Triangle width="22" height="22" rotation="1.5707964" name="Path" id="8:175"/>
+                                    <Fill name="Fill 1" id="8:176">
+                                        <SolidColor colorValue="FF000000" name="Component" id="8:177"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                            <Shape x="0" y="0" name="BAR" id="8:180">
+                                <Rectangle width="570" height="62" name="Path" id="8:181"/>
+                                <Fill name="Fill 1" id="8:178">
+                                    <SolidColor colorValue="4DFFFFFF" name="Component" id="8:179"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Shape x="0" y="-104" name="ROW 1 HITBOX" id="8:141">
+                            <Rectangle width="570" height="68" name="Path" id="8:142"/>
+                        </Shape>
+                        <Shape x="0" y="-32" name="ROW 2 HITBOX" id="8:143">
+                            <Rectangle width="570" height="68" name="Path" id="8:144"/>
+                        </Shape>
+                        <Shape x="0" y="40" name="ROW 3 HITBOX" id="8:145">
+                            <Rectangle width="570" height="68" name="Path" id="8:146"/>
+                        </Shape>
+                        <Shape x="0" y="112" name="ROW 4 HITBOX" id="8:147">
+                            <Rectangle width="570" height="68" name="Path" id="8:148"/>
+                        </Shape>
                     </Node>
                     <Node x="-0.83" y="1.2" scaleX="0" scaleY="0" name="GAME OVER GROUP" id="7:40">
                         <Text alignValue="center" originX="0.5" originY="0.5" x="0" y="-178" name="GAME OVER" id="7:41">
@@ -794,37 +931,43 @@
                         </Node>
                     </Node>
                     <Node x="4.019335e-05" y="58.783531" opacity="0" name="MAIN GAME GROUP" id="1:2577">
-                        <Node x="-0.83" y="-136.3" name="SCORE BAR" id="7:20">
-                            <Text originY="0.5" x="-92" name="SCORE LABEL" id="7:21">
-                                <TextStylePaint fontSize="11" fontAssetId="2:728" familyName="Orbitron" styleName="ExtraBold" name="Style 1" id="7:22">
-                                    <Fill name="Fill 1" id="7:23">
-                                        <SolidColor colorValue="FFA9BC5C" name="Component" id="7:24"/>
+                        <Node x="-0.83" y="-136.3" scaleX="0" scaleY="0" name="SCORE BAR" id="7:20">
+                            <Text originX="0" originY="0.5" x="-92" y="0" name="SCORE LABEL" id="8:84">
+                                <TextStylePaint fontSize="14" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:83">
+                                    <Fill name="Fill 1" id="8:85">
+                                        <SolidColor colorValue="FF000000" name="Component" id="8:86"/>
                                     </Fill>
-                                    <TextStyleAxis tag="2003265652" axisValue="800" name="Style Axis" id="7:25"/>
                                 </TextStylePaint>
-                                <TextValueRun styleId="7:22" text="SCORE" name="Run 1" id="7:26"/>
+                                <TextValueRun styleId="8:83" text="SCORE" name="Run 1" id="8:87"/>
                             </Text>
-                            <Text alignValue="right" originX="1" originY="0.5" x="92" name="SCORE VALUE" id="7:27">
-                                <TextStylePaint fontSize="14" fontAssetId="2:728" familyName="Orbitron" styleName="ExtraBold" name="Style 1" id="7:28">
-                                    <Fill name="Fill 1" id="7:29">
-                                        <SolidColor colorValue="FFA9BC5C" name="Component" id="7:30"/>
+                            <Text alignValue="right" originX="1" originY="0.5" x="92" y="0" name="SCORE VALUE" id="8:90">
+                                <TextStylePaint fontSize="18" fontAssetId="2:2036" familyName="Coral Pixels" styleName="Regular" name="Style 1" id="8:88">
+                                    <Fill name="Fill 1" id="8:91">
+                                        <SolidColor colorValue="FF000000" name="Component" id="8:92"/>
                                     </Fill>
-                                    <TextStyleAxis tag="2003265652" axisValue="800" name="Style Axis" id="7:31"/>
                                 </TextStylePaint>
-                                <TextValueRun styleId="7:28" text="---" name="Run 1" id="7:32">
-                                    <DataBindContext sourcePathIds="2:771-7:4" propertyKey="268" converterId="7:13" id="7:33"/>
+                                <TextValueRun styleId="8:88" text="---" name="Run 1" id="8:93">
+                                    <DataBindContext sourcePathIds="2:771-7:4" propertyKey="268" converterId="7:13" id="8:89"/>
                                 </TextValueRun>
                             </Text>
-                            <Shape name="BAR" id="7:34">
-                                <Rectangle width="197" height="23" name="Path" id="7:35"/>
-                                <Fill name="Fill 1" id="7:36">
-                                    <SolidColor colorValue="FF191D0B" name="Component" id="7:37"/>
+                            <Shape x="0" y="11.5" name="BAR LINE" id="8:96">
+                                <Rectangle width="197" height="1.6" name="Path" id="8:97"/>
+                                <Fill name="Fill 1" id="8:94">
+                                    <SolidColor colorValue="FF191D0B" name="Component" id="8:95"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="0" y="0" name="BAR" id="8:100">
+                                <Rectangle width="197" height="23" name="Path" id="8:101"/>
+                                <Fill name="Fill 1" id="8:98">
+                                    <SolidColor colorValue="40FFFFFF" name="Component" id="8:99"/>
                                 </Fill>
                             </Shape>
                         </Node>
                         <Node x="-2.5" y="-134.5" scaleX="0.32467562" scaleY="0.32467562" name="ROCK GROUP" id="1:2578">
                             <Node x="136.5" y="-5.5" name="Group 4" id="1:2579">
                                 <Node x="0.26977539" y="2.3432617" rotation="0.00047701335" scaleX="0.66999996" scaleY="0.66999996" name="ROCK 9" id="1:2580">
+                                    <DataBindContext sourcePathIds="2:771-8:43" propertyKey="14" id="8:75"/>
+                                    <DataBindContext sourcePathIds="2:771-8:43" propertyKey="15" converterId="8:51" id="8:76"/>
                                     <Shape x="-1.1800606" y="2.1887212" rotation="1.1723832" scaleX="0.99999952" scaleY="0.99999952" name="HIT" id="1:2581">
                                         <PointsPath isClosed="true" name="Path" id="1:2582">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2583"/>
@@ -871,6 +1014,8 @@
                                     </Shape>
                                 </Node>
                                 <Node y="2.3432617" rotation="0.00047701335" scaleX="0.66999996" scaleY="0.66999996" name="ROCK 8" id="1:2617">
+                                    <DataBindContext sourcePathIds="2:771-8:41" propertyKey="14" id="8:73"/>
+                                    <DataBindContext sourcePathIds="2:771-8:41" propertyKey="15" converterId="8:51" id="8:74"/>
                                     <Shape x="-1.1800859" y="2.188725" rotation="1.1723832" scaleX="0.99999952" scaleY="0.99999952" name="HIT" id="1:2618">
                                         <PointsPath isClosed="true" name="Path" id="1:2619">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2620"/>
@@ -917,6 +1062,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="-0.28100586" y="2.3478394" rotation="0.00047701335" scaleX="0.66999996" scaleY="0.66999996" name="ROCK 4" id="1:2654">
+                                    <DataBindContext sourcePathIds="2:771-8:39" propertyKey="14" id="8:71"/>
+                                    <DataBindContext sourcePathIds="2:771-8:39" propertyKey="15" converterId="8:51" id="8:72"/>
                                     <Shape x="-1.1801051" y="2.1887782" rotation="1.1723832" scaleX="0.99999952" scaleY="0.99999952" name="HIT 4" id="1:2655">
                                         <PointsPath isClosed="true" name="Path" id="1:2656">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2657"/>
@@ -965,6 +1112,8 @@
                             </Node>
                             <Node x="268.5" y="-5.5" name="Group 5" id="1:2691">
                                 <Node x="-0.56164551" y="2.3505859" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 7" id="1:2692">
+                                    <DataBindContext sourcePathIds="2:771-8:49" propertyKey="14" id="8:81"/>
+                                    <DataBindContext sourcePathIds="2:771-8:49" propertyKey="15" converterId="8:51" id="8:82"/>
                                     <Shape x="1.5599307" y="1.9385583" name="HIT" id="1:2693">
                                         <PointsPath isClosed="true" name="Path" id="1:2694">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2695"/>
@@ -1011,6 +1160,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="-0.56164551" y="2.3505859" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 6" id="1:2729">
+                                    <DataBindContext sourcePathIds="2:771-8:47" propertyKey="14" id="8:79"/>
+                                    <DataBindContext sourcePathIds="2:771-8:47" propertyKey="15" converterId="8:51" id="8:80"/>
                                     <Shape x="1.5599307" y="1.9385555" name="HIT" id="1:2730">
                                         <PointsPath isClosed="true" name="Path" id="1:2731">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2732"/>
@@ -1057,6 +1208,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="-0.28100586" y="2.3478394" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 5" id="1:2766">
+                                    <DataBindContext sourcePathIds="2:771-8:45" propertyKey="14" id="8:77"/>
+                                    <DataBindContext sourcePathIds="2:771-8:45" propertyKey="15" converterId="8:51" id="8:78"/>
                                     <Shape x="1.5598434" y="1.9386238" name="HIT" id="1:2767">
                                         <PointsPath isClosed="true" name="Path" id="1:2768">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2769"/>
@@ -1105,6 +1258,8 @@
                             </Node>
                             <Node x="-131.04692" y="-1.9416792" name="Group 2" id="1:2803">
                                 <Node x="1.2659302" y="-1.2105103" rotation="0.0020850461" scaleX="0.60000002" scaleY="0.60000002" name="ROCK 13" id="1:2804">
+                                    <DataBindContext sourcePathIds="2:771-8:31" propertyKey="14" id="8:63"/>
+                                    <DataBindContext sourcePathIds="2:771-8:31" propertyKey="15" converterId="8:51" id="8:64"/>
                                     <Shape x="2.4817607" y="0.17374557" rotation="-0.82340175" name="HIT" id="1:2805">
                                         <PointsPath isClosed="true" name="Path" id="1:2806">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2807"/>
@@ -1151,6 +1306,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="1.2659302" y="-1.2105103" rotation="0.0020850461" scaleX="0.60000002" scaleY="0.60000002" name="ROCK 12" id="1:2841">
+                                    <DataBindContext sourcePathIds="2:771-8:29" propertyKey="14" id="8:61"/>
+                                    <DataBindContext sourcePathIds="2:771-8:29" propertyKey="15" converterId="8:51" id="8:62"/>
                                     <Shape x="2.4817607" y="0.17374557" rotation="-0.82340175" name="HIT" id="1:2842">
                                         <PointsPath isClosed="true" name="Path" id="1:2843">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2844"/>
@@ -1197,6 +1354,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="1.2659302" y="-1.2105103" rotation="0.0020850461" scaleX="0.60000002" scaleY="0.60000002" name="ROCK 2" id="1:2878">
+                                    <DataBindContext sourcePathIds="2:771-8:27" propertyKey="14" id="8:59"/>
+                                    <DataBindContext sourcePathIds="2:771-8:27" propertyKey="15" converterId="8:51" id="8:60"/>
                                     <Shape x="2.4817607" y="0.17374557" rotation="-0.82340175" name="HIT" id="1:2879">
                                         <PointsPath isClosed="true" name="Path" id="1:2880">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2881"/>
@@ -1245,6 +1404,8 @@
                             </Node>
                             <Node x="6.6694841" y="-4.0854216" name="Group 3" id="1:2915">
                                 <Node x="1.5495605" y="0.93328857" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 11" id="1:2916">
+                                    <DataBindContext sourcePathIds="2:771-8:37" propertyKey="14" id="8:69"/>
+                                    <DataBindContext sourcePathIds="2:771-8:37" propertyKey="15" converterId="8:51" id="8:70"/>
                                     <Shape x="1.559852" y="1.9386238" name="HIT" id="1:2917">
                                         <PointsPath isClosed="true" name="Path" id="1:2918">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2919"/>
@@ -1291,6 +1452,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="1.5495605" y="0.93328857" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 10" id="1:2953">
+                                    <DataBindContext sourcePathIds="2:771-8:35" propertyKey="14" id="8:67"/>
+                                    <DataBindContext sourcePathIds="2:771-8:35" propertyKey="15" converterId="8:51" id="8:68"/>
                                     <Shape x="1.559852" y="1.9386238" name="HIT" id="1:2954">
                                         <PointsPath isClosed="true" name="Path" id="1:2955">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2956"/>
@@ -1337,6 +1500,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="1.5495605" y="0.93328857" scaleX="0.69999999" scaleY="0.69999999" name="ROCK 3" id="1:2990">
+                                    <DataBindContext sourcePathIds="2:771-8:33" propertyKey="14" id="8:65"/>
+                                    <DataBindContext sourcePathIds="2:771-8:33" propertyKey="15" converterId="8:51" id="8:66"/>
                                     <Shape x="1.559852" y="1.9386238" name="HIT" id="1:2991">
                                         <PointsPath isClosed="true" name="Path" id="1:2992">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:2993"/>
@@ -1385,6 +1550,8 @@
                             </Node>
                             <Node x="-257.40613" y="-3.2446377" name="Group" id="1:3027">
                                 <Node x="-1.3748779" y="0.092468262" rotation="0.0029911171" scaleX="0.75" scaleY="0.75" name="ROCK 15" id="1:3028">
+                                    <DataBindContext sourcePathIds="2:771-8:25" propertyKey="14" id="8:57"/>
+                                    <DataBindContext sourcePathIds="2:771-8:25" propertyKey="15" converterId="8:51" id="8:58"/>
                                     <Shape x="-2.186202" y="-1.1916393" rotation="2.7476473" scaleX="0.99999863" scaleY="0.99999863" name="HIT" id="1:3029">
                                         <PointsPath isClosed="true" name="Path" id="1:3030">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:3031"/>
@@ -1431,6 +1598,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="-1.3748779" y="0.092468262" rotation="0.0029911171" scaleX="0.75" scaleY="0.75" name="ROCK 14" id="1:3065">
+                                    <DataBindContext sourcePathIds="2:771-8:23" propertyKey="14" id="8:55"/>
+                                    <DataBindContext sourcePathIds="2:771-8:23" propertyKey="15" converterId="8:51" id="8:56"/>
                                     <Shape x="-2.186202" y="-1.1916393" rotation="2.7476473" scaleX="0.99999863" scaleY="0.99999863" name="HIT" id="1:3066">
                                         <PointsPath isClosed="true" name="Path" id="1:3067">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:3068"/>
@@ -1477,6 +1646,8 @@
                                     </Shape>
                                 </Node>
                                 <Node x="-1.3748779" y="0.092468262" rotation="0.0029911171" scaleX="0.75" scaleY="0.75" name="ROCK" id="1:3102">
+                                    <DataBindContext sourcePathIds="2:771-8:21" propertyKey="14" id="8:53"/>
+                                    <DataBindContext sourcePathIds="2:771-8:21" propertyKey="15" converterId="8:51" id="8:54"/>
                                     <Shape x="-2.186202" y="-1.1916393" rotation="2.7476473" scaleX="0.99999863" scaleY="0.99999863" name="HIT" id="1:3103">
                                         <PointsPath isClosed="true" name="Path" id="1:3104">
                                             <StraightVertex x="-14.068115" y="-26.885132" name="Component" id="1:3105"/>
@@ -1950,6 +2121,13 @@
                             </Fill>
                         </Shape>
                     </Node>
+                    <Shape x="-0.83" y="1.23" opacity="0" name="GREY TINT" id="8:184">
+                        <DataBindContext sourcePathIds="2:771-8:13" propertyKey="18" id="8:185"/>
+                        <Rectangle width="195" height="178.5" name="Path" id="8:186"/>
+                        <Fill name="Fill 1" id="8:187">
+                            <SolidColor colorValue="FF8C9290" name="Component" id="8:188"/>
+                        </Fill>
+                    </Shape>
                     <Shape x="-0.83013916" y="0.98269653" name="SCREEN" locked="true" id="1:3478">
                         <Rectangle width="197" height="180.5" y="0.25" name="Path" locked="true" id="1:3479"/>
                         <Fill name="Fill 1" locked="true" id="1:3480">
@@ -2868,15 +3046,15 @@
             <StateMachineListenerSingle targetId="1:2581" name="HIT" id="1:5242"/>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2246" name="SELECT HITBOX" id="1:5261">
                 <ListenerViewModelChange id="1:5262">
-                    <BindablePropertyBoolean id="1:4243">
-                        <DataBindContext sourcePathIds="2:771-2:3062" propertyKey="634" direction="true" id="1:4242"/>
+                    <BindablePropertyBoolean propertyValue="true" id="1:4243">
+                        <DataBindContext sourcePathIds="2:771-8:3" propertyKey="634" direction="true" id="1:4242"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
             <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2225" name="START hitbox" id="1:5263">
                 <ListenerViewModelChange id="1:5264">
                     <BindablePropertyBoolean propertyValue="true" id="1:4245">
-                        <DataBindContext sourcePathIds="2:771-2:3062" propertyKey="634" direction="true" id="1:4244"/>
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="1:4244"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
@@ -2986,7 +3164,7 @@
                 </ListenerViewModelChange>
                 <ListenerViewModelChange id="7:420">
                     <BindablePropertyBoolean propertyValue="true" id="7:421">
-                        <DataBindContext sourcePathIds="2:771-2:3062" propertyKey="634" direction="true" id="7:422"/>
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="7:422"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
@@ -2998,7 +3176,105 @@
                 </ListenerViewModelChange>
                 <ListenerViewModelChange id="7:426">
                     <BindablePropertyBoolean propertyValue="true" id="7:427">
-                        <DataBindContext sourcePathIds="2:771-2:3062" propertyKey="634" direction="true" id="7:428"/>
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="7:428"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2120" name="A confirms" id="8:287">
+                <ListenerViewModelChange id="8:284">
+                    <BindablePropertyBoolean propertyValue="true" id="8:285">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:286"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="1:2139" name="B goes back" id="8:291">
+                <ListenerViewModelChange id="8:288">
+                    <BindablePropertyBoolean propertyValue="true" id="8:289">
+                        <DataBindContext sourcePathIds="2:771-8:3" propertyKey="634" direction="true" id="8:290"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:189" name="tap menu START" id="8:298">
+                <ListenerViewModelChange id="8:292">
+                    <BindablePropertyNumber propertyValue="0" id="8:293">
+                        <DataBindContext sourcePathIds="2:771-2:2173" propertyKey="636" direction="true" id="8:294"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:295">
+                    <BindablePropertyBoolean propertyValue="true" id="8:296">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:297"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:190" name="tap menu SETTINGS" id="8:305">
+                <ListenerViewModelChange id="8:299">
+                    <BindablePropertyNumber propertyValue="1" id="8:300">
+                        <DataBindContext sourcePathIds="2:771-2:2173" propertyKey="636" direction="true" id="8:301"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:302">
+                    <BindablePropertyBoolean propertyValue="true" id="8:303">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:304"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:191" name="tap menu EXIT" id="8:312">
+                <ListenerViewModelChange id="8:306">
+                    <BindablePropertyNumber propertyValue="2" id="8:307">
+                        <DataBindContext sourcePathIds="2:771-2:2173" propertyKey="636" direction="true" id="8:308"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:309">
+                    <BindablePropertyBoolean propertyValue="true" id="8:310">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:311"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:141" name="tap settings row 1" id="8:319">
+                <ListenerViewModelChange id="8:313">
+                    <BindablePropertyNumber propertyValue="0" id="8:314">
+                        <DataBindContext sourcePathIds="2:771-8:9" propertyKey="636" direction="true" id="8:315"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:316">
+                    <BindablePropertyBoolean propertyValue="true" id="8:317">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:318"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:143" name="tap settings row 2" id="8:326">
+                <ListenerViewModelChange id="8:320">
+                    <BindablePropertyNumber propertyValue="1" id="8:321">
+                        <DataBindContext sourcePathIds="2:771-8:9" propertyKey="636" direction="true" id="8:322"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:323">
+                    <BindablePropertyBoolean propertyValue="true" id="8:324">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:325"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:145" name="tap settings row 3" id="8:333">
+                <ListenerViewModelChange id="8:327">
+                    <BindablePropertyNumber propertyValue="2" id="8:328">
+                        <DataBindContext sourcePathIds="2:771-8:9" propertyKey="636" direction="true" id="8:329"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:330">
+                    <BindablePropertyBoolean propertyValue="true" id="8:331">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:332"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="down" targetId="8:147" name="tap settings row 4" id="8:340">
+                <ListenerViewModelChange id="8:334">
+                    <BindablePropertyNumber propertyValue="3" id="8:335">
+                        <DataBindContext sourcePathIds="2:771-8:9" propertyKey="636" direction="true" id="8:336"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="8:337">
+                    <BindablePropertyBoolean propertyValue="true" id="8:338">
+                        <DataBindContext sourcePathIds="2:771-8:1" propertyKey="634" direction="true" id="8:339"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
@@ -3113,6 +3389,16 @@
                     </StateTransition>
                 </AnimationState>
                 <AnimationState animationId="1:4461" x="-321" y="-37" id="1:4466">
+                    <StateTransition stateToId="8:247" id="8:253">
+                        <TransitionViewModelCondition id="8:248">
+                            <TransitionPropertyViewModelComparator id="8:249">
+                                <BindablePropertyBoolean id="8:250">
+                                    <DataBindContext sourcePathIds="2:771-8:5" propertyKey="634" id="8:251"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="8:252"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
                     <StateTransition stateToId="1:4397" id="1:4401">
                         <TransitionViewModelCondition id="1:4402">
                             <TransitionPropertyViewModelComparator id="1:4160">
@@ -3135,7 +3421,6 @@
                     </StateTransition>
                 </AnimationState>
                 <AnimationState animationId="1:4727" x="150" y="-30" id="1:4728">
-                    <StateMachineFireTrigger viewModelPathIds="2:771-7:2" id="7:111"/>
                     <StateTransition stateToId="7:110" id="7:305">
                         <TransitionViewModelCondition id="7:300">
                             <TransitionPropertyViewModelComparator id="7:301">
@@ -3144,6 +3429,16 @@
                                 </BindablePropertyTrigger>
                             </TransitionPropertyViewModelComparator>
                             <TransitionValueTriggerComparator id="7:304"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="7:110" id="8:271">
+                        <TransitionViewModelCondition id="8:266">
+                            <TransitionPropertyViewModelComparator id="8:267">
+                                <BindablePropertyBoolean id="8:268">
+                                    <DataBindContext sourcePathIds="2:771-7:3" propertyKey="634" id="8:269"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="8:270"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
                     <StateTransition stateToId="1:4466" id="1:4467">
@@ -3172,6 +3467,28 @@
                                 </BindablePropertyBoolean>
                             </TransitionPropertyViewModelComparator>
                             <TransitionValueBooleanComparator id="1:4153"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="8:225" x="-321" y="-160" id="8:247">
+                    <StateTransition stateToId="1:4397" id="8:259">
+                        <TransitionViewModelCondition id="8:254">
+                            <TransitionPropertyViewModelComparator id="8:255">
+                                <BindablePropertyBoolean id="8:256">
+                                    <DataBindContext sourcePathIds="2:771-2:773" propertyKey="634" id="8:257"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false" id="8:258"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="1:4466" id="8:265">
+                        <TransitionViewModelCondition id="8:260">
+                            <TransitionPropertyViewModelComparator id="8:261">
+                                <BindablePropertyBoolean id="8:262">
+                                    <DataBindContext sourcePathIds="2:771-8:5" propertyKey="634" id="8:263"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false" id="8:264"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnimationState>
@@ -3262,6 +3579,16 @@
             </StateMachineLayer>
             <StateMachineLayer name="MODE" id="1:5291">
                 <AnimationState animationId="1:4619" x="-71" y="99" id="1:4623">
+                    <StateTransition stateToId="1:4643" duration="200" id="8:277">
+                        <TransitionViewModelCondition id="8:272">
+                            <TransitionPropertyViewModelComparator id="8:273">
+                                <BindablePropertyNumber id="8:274">
+                                    <DataBindContext sourcePathIds="2:771-2:2173" propertyKey="636" id="8:275"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" id="8:276"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
                     <StateTransition stateToId="1:4634" duration="200" interpolationType="cubic" id="1:4626">
                         <TransitionViewModelCondition id="1:4627">
                             <TransitionPropertyViewModelComparator id="1:4184">
@@ -3299,6 +3626,16 @@
                     </StateTransition>
                 </AnimationState>
                 <AnimationState animationId="1:4639" x="383" y="99" id="1:4643">
+                    <StateTransition stateToId="1:4623" duration="200" id="8:283">
+                        <TransitionViewModelCondition id="8:278">
+                            <TransitionPropertyViewModelComparator id="8:279">
+                                <BindablePropertyNumber id="8:280">
+                                    <DataBindContext sourcePathIds="2:771-2:2173" propertyKey="636" id="8:281"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" id="8:282"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
                     <StateTransition stateToId="1:4634" duration="200" interpolationType="cubic" id="1:4635">
                         <TransitionViewModelCondition id="1:4636">
                             <TransitionPropertyViewModelComparator id="1:4188">
@@ -4363,7 +4700,67 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
+        <LinearAnimation name="SETTINGS SCREEN" exportNameValue="export" id="8:225">
+            <KeyedObject objectId="7:20" id="8:526">
+                <KeyedProperty property="scaleX" id="8:527">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:528"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:529">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:530"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:226">
+                <KeyedProperty property="scaleX" id="8:227">
+                    <KeyFrameDouble value="0.32467562" interpolationType="linear" frame="0" id="8:228"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:229">
+                    <KeyFrameDouble value="0.32467562" interpolationType="linear" frame="0" id="8:230"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="7:40" id="8:231">
+                <KeyedProperty property="scaleX" id="8:232">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:233"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:234">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:235"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:2544" id="8:236">
+                <KeyedProperty property="scaleX" id="8:237">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:238"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:239">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:240"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:2407" id="8:241">
+                <KeyedProperty property="opacity" id="8:242">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:243"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:2577" id="8:244">
+                <KeyedProperty property="opacity" id="8:245">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:246"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation duration="60" name="GAME OVER" exportNameValue="export" id="7:100">
+            <KeyedObject objectId="7:20" id="8:521">
+                <KeyedProperty property="scaleX" id="8:522">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:523"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:524">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:525"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:220">
+                <KeyedProperty property="scaleX" id="8:221">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:222"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:223">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:224"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="7:40" id="7:251">
                 <KeyedProperty property="scaleX" id="7:252">
                     <KeyFrameDouble value="0.32467562" interpolationType="linear" frame="0" id="7:253"/>
@@ -4444,6 +4841,22 @@
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation name="MAIN GAME" exportNameValue="export" id="1:4727">
+            <KeyedObject objectId="7:20" id="8:531">
+                <KeyedProperty property="scaleX" id="8:532">
+                    <KeyFrameDouble value="1" interpolationType="linear" id="8:533"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:534">
+                    <KeyFrameDouble value="1" interpolationType="linear" id="8:535"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:215">
+                <KeyedProperty property="scaleX" id="8:216">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:217"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:218">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:219"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="1:2544" id="7:241">
                 <KeyedProperty property="scaleX" id="7:242">
                     <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="7:243"/>
@@ -4840,6 +5253,22 @@
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="360" loopValue="loop" workStart="130" workEnd="319" enableWorkArea="true" name="GAME MENU " exportNameValue="export" id="1:4461">
+            <KeyedObject objectId="7:20" id="8:516">
+                <KeyedProperty property="scaleX" id="8:517">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:518"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:519">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:520"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:210">
+                <KeyedProperty property="scaleX" id="8:211">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:212"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:213">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:214"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="1:2544" id="7:231">
                 <KeyedProperty property="scaleX" id="7:232">
                     <KeyFrameDouble value="0.32467562" interpolationType="linear" frame="0" id="7:233"/>
@@ -4934,6 +5363,22 @@
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="360" workStart="0" workEnd="171" enableWorkArea="true" name="INTRO" exportNameValue="export" id="1:4419">
+            <KeyedObject objectId="7:20" id="8:511">
+                <KeyedProperty property="scaleX" id="8:512">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:513"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:514">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:515"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:205">
+                <KeyedProperty property="scaleX" id="8:206">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:207"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:208">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:209"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="1:2544" id="7:221">
                 <KeyedProperty property="scaleX" id="7:222">
                     <KeyFrameDouble value="0.32467562" interpolationType="linear" frame="0" id="7:223"/>
@@ -5036,6 +5481,22 @@
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="150" workStart="0" workEnd="150" name="IDLE SCREEN" exportNameValue="export" id="1:4393">
+            <KeyedObject objectId="7:20" id="8:501">
+                <KeyedProperty property="scaleX" id="8:502">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:503"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:504">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:505"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:195">
+                <KeyedProperty property="scaleX" id="8:196">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:197"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:198">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:199"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="1:2544" id="7:201">
                 <KeyedProperty property="scaleX" id="7:202">
                     <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="7:203"/>
@@ -5085,6 +5546,22 @@
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="150" workStart="0" workEnd="150" enableWorkArea="true" name="SCREEN ON" exportNameValue="export" id="1:4356">
+            <KeyedObject objectId="7:20" id="8:506">
+                <KeyedProperty property="scaleX" id="8:507">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:508"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:509">
+                    <KeyFrameDouble value="0" interpolationType="linear" id="8:510"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="8:102" id="8:200">
+                <KeyedProperty property="scaleX" id="8:201">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:202"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="8:203">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="8:204"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="1:2544" id="7:211">
                 <KeyedProperty property="scaleX" id="7:212">
                     <KeyFrameDouble value="0" interpolationType="linear" frame="0" id="7:213"/>
@@ -5511,6 +5988,9 @@
     <DataConverterOperationValue operationType="subtract" name="MINUS 1" id="2:2852"/>
     <DataConverterOperationValue operationValue="50" name="plus" id="1:46"/>
     <DataConverterOperationValue operationValue="50" operationType="subtract" name="minus" id="1:47"/>
+    <DataConverterOperationValue operationType="multiply" operationValue="0.012" name="ROCK SPIN" id="8:51"/>
+    <DataConverterRangeMapper minInput="2" maxInput="3" minOutput="1" maxOutput="0" clampLower="true" clampUpper="true" name="ROW HAS VALUE" id="8:182"/>
+    <DataConverterRangeMapper minInput="0" maxInput="3" minOutput="-104" maxOutput="112" name="SETTINGS ROW Y" id="8:52"/>
     <DataConverterToString decimals="0" round="true" name="SCORE TEXT" id="7:11"/>
     <DataConverterStringPad length="3" text="0" name="SCORE PAD" id="7:12"/>
     <DataConverterGroup name="SCORE 000" id="7:13">
@@ -5519,7 +5999,31 @@
     </DataConverterGroup>
     <ViewModel defaultInstanceId="2:772" name="View Model 1" id="2:771">
         <ViewModelPropertyTrigger name="GameOver" id="7:1"/>
-        <ViewModelPropertyTrigger name="GameStarted" id="7:2"/>
+        <ViewModelPropertyBoolean name="BUTTON CONFIRM" id="8:1"/>
+        <ViewModelPropertyBoolean name="BUTTON BACK" id="8:3"/>
+        <ViewModelPropertyBoolean name="SETTINGS OPEN" id="8:5"/>
+        <ViewModelPropertyBoolean name="SPEED UP" id="8:7"/>
+        <ViewModelPropertyNumber name="SETTINGS ROW" id="8:9"/>
+        <ViewModelPropertyNumber name="DIFFICULTY" id="8:11"/>
+        <ViewModelPropertyNumber name="GREY SCREEN" id="8:13"/>
+        <ViewModelPropertyString name="DIFFICULTY TEXT" id="8:15"/>
+        <ViewModelPropertyString name="SPEED UP TEXT" id="8:17"/>
+        <ViewModelPropertyString name="SCREEN TEXT" id="8:19"/>
+        <ViewModelPropertyNumber name="LANE 1 ROCK 1" id="8:21"/>
+        <ViewModelPropertyNumber name="LANE 1 ROCK 2" id="8:23"/>
+        <ViewModelPropertyNumber name="LANE 1 ROCK 3" id="8:25"/>
+        <ViewModelPropertyNumber name="LANE 2 ROCK 1" id="8:27"/>
+        <ViewModelPropertyNumber name="LANE 2 ROCK 2" id="8:29"/>
+        <ViewModelPropertyNumber name="LANE 2 ROCK 3" id="8:31"/>
+        <ViewModelPropertyNumber name="LANE 3 ROCK 1" id="8:33"/>
+        <ViewModelPropertyNumber name="LANE 3 ROCK 2" id="8:35"/>
+        <ViewModelPropertyNumber name="LANE 3 ROCK 3" id="8:37"/>
+        <ViewModelPropertyNumber name="LANE 4 ROCK 1" id="8:39"/>
+        <ViewModelPropertyNumber name="LANE 4 ROCK 2" id="8:41"/>
+        <ViewModelPropertyNumber name="LANE 4 ROCK 3" id="8:43"/>
+        <ViewModelPropertyNumber name="LANE 5 ROCK 1" id="8:45"/>
+        <ViewModelPropertyNumber name="LANE 5 ROCK 2" id="8:47"/>
+        <ViewModelPropertyNumber name="LANE 5 ROCK 3" id="8:49"/>
         <ViewModelPropertyBoolean name="GAME OVER ACTIVE" id="7:3"/>
         <ViewModelPropertyNumber name="SCORE" id="7:4"/>
         <ViewModelPropertyNumber name="CHOICE" id="7:5"/>
@@ -5542,7 +6046,31 @@
             <ViewModelInstanceBoolean viewModelPropertyId="2:3062" id="2:3063"/>
             <ViewModelInstanceTrigger viewModelPropertyId="2:4752" id="2:4753"/>
             <ViewModelInstanceTrigger viewModelPropertyId="7:1" id="7:6"/>
-            <ViewModelInstanceTrigger viewModelPropertyId="7:2" id="7:7"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:1" id="8:2"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:3" id="8:4"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="8:5" id="8:6"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="8:7" id="8:8"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:9" id="8:10"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="8:11" id="8:12"/>
+            <ViewModelInstanceNumber viewModelPropertyId="8:13" id="8:14"/>
+            <ViewModelInstanceString propertyValue="NORMAL" viewModelPropertyId="8:15" id="8:16"/>
+            <ViewModelInstanceString propertyValue="ON" viewModelPropertyId="8:17" id="8:18"/>
+            <ViewModelInstanceString propertyValue="GREEN" viewModelPropertyId="8:19" id="8:20"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:21" id="8:22"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:23" id="8:24"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:25" id="8:26"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:27" id="8:28"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:29" id="8:30"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:31" id="8:32"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:33" id="8:34"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:35" id="8:36"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:37" id="8:38"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:39" id="8:40"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:41" id="8:42"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:43" id="8:44"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:45" id="8:46"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:47" id="8:48"/>
+            <ViewModelInstanceNumber propertyValue="-90" viewModelPropertyId="8:49" id="8:50"/>
             <ViewModelInstanceBoolean viewModelPropertyId="7:3" id="7:8"/>
             <ViewModelInstanceNumber viewModelPropertyId="7:4" id="7:9"/>
             <ViewModelInstanceNumber viewModelPropertyId="7:5" id="7:10"/>

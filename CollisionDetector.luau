@@ -1,32 +1,19 @@
 -- ============================================================
 -- CollisionDetector  (Node script)
 -- ============================================================
--- Runs one round of JET BLITZ:
---   * The MAIN GAME state fires "GameStarted" -> a round begins.
---   * Waves of rocks fall. They start slow and speed up with
---     SCORE, and so does the jet's lane change (JET MOVE MS).
---   * A rock that falls past the jet          -> SCORE + 1.
---   * A rock that touches the jet             -> fires "GameOver",
---     which moves the SCREEN layer to its GAME OVER state.
---   * On the game over screen, START confirms the highlighted
---     option (CHOICE: 0 = try again, 1 = exit).
+-- Runs JET BLITZ: the menu, the settings page, each round and
+-- the game over screen.
+--
+-- It only talks to the scene through View Model 1. Listeners
+-- write button presses into it, this script decides what they
+-- mean, and the state machine and data binds show the result.
+--
+-- Buttons:
+--   START or A   confirm the highlighted item
+--   SELECT or B  go back
+--   Up / down    move the highlight
+--   Left / right steer the jet, or change a setting
 -- ============================================================
-
--- ── Configuration ───────────────────────────────────────────
-
-local JET_HITBOX_NAME = 'JET HITBOX'
-local ROCK_GROUP_NAME = 'ROCK GROUP'
-
--- Half the size of the JET HITBOX rectangle, in its own space.
-local JET_HALF_W = 35.5
-local JET_HALF_H = 33.5
-
--- The hitbox is drawn a little larger than the jet. Lower this
--- for a more forgiving game, raise it for a stricter one.
-local JET_FORGIVENESS = 0.75
-
--- Radius of a rock, in its own space.
-local ROCK_RADIUS = 30
 
 -- ── Difficulty ──────────────────────────────────────────────
 -- Each pair is { value at score 0, value at TOP_SPEED_SCORE }.
@@ -34,7 +21,7 @@ local ROCK_RADIUS = 30
 
 local TOP_SPEED_SCORE = 80
 
--- How fast rocks fall. The screen is about 620 units tall.
+-- How fast rocks fall. The visible screen is about 560 units tall.
 local FALL_SPEED = { 240, 640 }
 
 -- Seconds between waves of rocks.
@@ -43,49 +30,91 @@ local WAVE_GAP = { 1.4, 0.7 }
 -- Milliseconds the jet takes to change lane.
 local JET_MOVE_MS = { 250, 120 }
 
+-- What the DIFFICULTY setting does to rock speed and wave rate.
+local DIFFICULTY_NAMES = { 'EASY', 'NORMAL', 'HARD' }
+local DIFFICULTY_PACE = { 0.75, 1, 1.25 }
+
 -- Score needed before two, then three, rocks can fall at once.
 local TWO_ROCKS_SCORE = 6
 local THREE_ROCKS_SCORE = 25
 
 -- Seconds before the first rock of a round.
-local FIRST_WAVE_DELAY = 0.6
+local FIRST_WAVE_DELAY = 0.3
 
 -- Rocks in one wave start up to this far apart, so they don't
 -- fall in a straight line.
 local WAVE_STAGGER = 50
 
--- Where a rock leaves the bottom of the screen.
-local ROCK_END_Y = 640
+-- ── Layout ──────────────────────────────────────────────────
+-- Everything here is measured in the space of ROCK GROUP.
 
--- JET LOC runs from -100 (far left lane) to 100 (far right).
-local JET_LOC_LIMIT = 100
+local LANE_COUNT = 5
+local ROCKS_PER_LANE = 3
+local LANE_X = { -257, -131, 7, 136, 268 }
+
+-- Above and below the visible screen.
+local ROCK_PARK_Y = -90
+local ROCK_END_Y = 580
+
+local JET_Y = 421
+-- About 75% of the drawn hitbox. Lower is more forgiving.
+local JET_HALF_W = 26.6
+local JET_HALF_H = 25.1
+local ROCK_RADIUS = 21
+
+-- Seconds after power on before the menu is ready.
+local BOOT_SECONDS = 3.4
+
+local MENU_START = 0
+local MENU_SETTINGS = 1
+local MENU_EXIT = 2
 
 local CHOICE_TRY_AGAIN = 0
+
+local ROW_DIFFICULTY = 0
+local ROW_SPEED_UP = 1
+local ROW_SCREEN = 2
+local ROW_BACK = 3
 
 -- ── Types ───────────────────────────────────────────────────
 
 type Rock = {
-  node: NodeData,
-  lane: NodeData,
-  restY: number,
+  yProperty: Property<number>?,
   y: number,
-  spin: number,
   falling: boolean,
   passed: boolean,
 }
 
 type CollisionDetector = {
-  jet: NodeData?,
-  -- One list of rocks per lane, ordered left to right.
-  lanes: { { Rock } },
-  nextWave: number,
+  ready: boolean,
+  bootTime: number,
   playing: boolean,
   menuMode: number,
 
+  -- One list of rocks per lane, left to right.
+  lanes: { { Rock } },
+  nextWave: number,
+
+  -- Follows the jet's slide between lanes. 1 is far left, 5 far right.
+  jetFrom: number,
+  jetTo: number,
+  jetTime: number,
+
   gameOver: PropertyTrigger?,
-  gameOverActive: Property<boolean>?,
+  over: Property<boolean>?,
   start: Property<boolean>?,
   power: Property<boolean>?,
+  powerLevel: Property<number>?,
+  confirm: Property<boolean>?,
+  back: Property<boolean>?,
+  settingsOpen: Property<boolean>?,
+  settingsRow: Property<number>?,
+  difficulty: Property<number>?,
+  speedUp: Property<boolean>?,
+  greyScreen: Property<number>?,
+  difficultyText: Property<string>?,
+  speedUpText: Property<string>?,
+  screenText: Property<string>?,
   score: Property<number>?,
   choice: Property<number>?,
   jetLoc: Property<number>?,
@@ -93,33 +122,91 @@ type CollisionDetector = {
   jetMoveMs: Property<number>?,
 }
 
--- ── Difficulty and rocks ────────────────────────────────────
+-- ── Small helpers ───────────────────────────────────────────
 
-local function currentScore(self: CollisionDetector): number
-  return if self.score then self.score.value else 0
+local function isOn(property: Property<boolean>?): boolean
+  return if property then property.value else false
 end
 
--- Picks the value for the current score out of a { start, top } pair.
-local function ramp(self: CollisionDetector, range: { number }): number
-  local t = math.min(currentScore(self) / TOP_SPEED_SCORE, 1)
-  return range[1] + (range[2] - range[1]) * t
+local function numberOf(property: Property<number>?): number
+  return if property then property.value else 0
 end
 
-local function updateJetSpeed(self: CollisionDetector)
-  if self.jetMoveMs then
-    self.jetMoveMs.value = math.round(ramp(self, JET_MOVE_MS))
+local function setFlag(property: Property<boolean>?, value: boolean)
+  if property and property.value ~= value then
+    property.value = value
   end
 end
 
+local function setNumber(property: Property<number>?, value: number)
+  if property and property.value ~= value then
+    property.value = value
+  end
+end
+
+local function setText(property: Property<string>?, value: string)
+  if property and property.value ~= value then
+    property.value = value
+  end
+end
+
+-- Reads a button press once.
+local function take(property: Property<boolean>?): boolean
+  local pressed = isOn(property)
+  setFlag(property, false)
+  return pressed
+end
+
+-- How far up / down moved MODE since the last frame. The menu's own
+-- highlight stays where it was.
+local function takeUpDown(self: CollisionDetector): number
+  local moved = numberOf(self.mode) - self.menuMode
+  setNumber(self.mode, self.menuMode)
+  return moved
+end
+
+-- Left / right nudge JET LOC. Off the game screen that is a direction.
+local function takeLeftRight(self: CollisionDetector): number
+  local moved = numberOf(self.jetLoc)
+  setNumber(self.jetLoc, 0)
+  if moved > 0 then
+    return 1
+  elseif moved < 0 then
+    return -1
+  end
+  return 0
+end
+
+-- ── Speed ───────────────────────────────────────────────────
+
+-- Picks the value for the current score out of a { start, top } pair.
+local function ramp(self: CollisionDetector, range: { number }): number
+  if not isOn(self.speedUp) then
+    return range[1]
+  end
+  local t = math.min(numberOf(self.score) / TOP_SPEED_SCORE, 1)
+  return range[1] + (range[2] - range[1]) * t
+end
+
+local function pace(self: CollisionDetector): number
+  return DIFFICULTY_PACE[numberOf(self.difficulty) + 1] or 1
+end
+
+local function updateJetSpeed(self: CollisionDetector)
+  setNumber(self.jetMoveMs, math.floor(ramp(self, JET_MOVE_MS) + 0.5))
+end
+
+-- ── Rocks ───────────────────────────────────────────────────
+
 local function parkRock(rock: Rock)
   rock.falling = false
-  rock.y = rock.restY
-  rock.node.y = rock.restY
+  rock.y = ROCK_PARK_Y
+  setNumber(rock.yProperty, ROCK_PARK_Y)
 end
 
 local function parkRocks(self: CollisionDetector)
-  for _, lane in self.lanes do
-    for _, rock in lane do
+  for _, lane in ipairs(self.lanes) do
+    for _, rock in ipairs(lane) do
       parkRock(rock)
     end
   end
@@ -128,9 +215,9 @@ end
 -- True when every lane is open, or sits right next to an open one.
 -- So a wave can always be dodged with a single press.
 local function canDodge(blocked: { boolean }): boolean
-  for i = 1, #blocked do
+  for i = 1, LANE_COUNT do
     local leftOpen = i > 1 and not blocked[i - 1]
-    local rightOpen = i < #blocked and not blocked[i + 1]
+    local rightOpen = i < LANE_COUNT and not blocked[i + 1]
     if blocked[i] and not leftOpen and not rightOpen then
       return false
     end
@@ -139,19 +226,18 @@ local function canDodge(blocked: { boolean }): boolean
 end
 
 local function dropRock(lane: { Rock })
-  for _, rock in lane do
+  for _, rock in ipairs(lane) do
     if not rock.falling then
       rock.falling = true
       rock.passed = false
-      rock.y = rock.restY - math.random() * WAVE_STAGGER
-      rock.spin = (1 + math.random() * 2) * (if math.random() < 0.5 then -1 else 1)
+      rock.y = ROCK_PARK_Y - math.random() * WAVE_STAGGER
       return
     end
   end
 end
 
 local function dropWave(self: CollisionDetector)
-  local score = currentScore(self)
+  local score = numberOf(self.score)
   local most = 1
   if score >= THREE_ROCKS_SCORE then
     most = 3
@@ -159,16 +245,12 @@ local function dropWave(self: CollisionDetector)
     most = 2
   end
 
-  local count = math.random(1, most)
-  local blocked: { boolean } = {}
-  for i = 1, #self.lanes do
-    blocked[i] = false
-  end
+  local blocked: { boolean } = { false, false, false, false, false }
 
   -- Add rocks one at a time, skipping lanes that would trap the jet.
-  for _ = 1, count do
+  for _ = 1, math.random(1, most) do
     local choices: { number } = {}
-    for i = 1, #self.lanes do
+    for i = 1, LANE_COUNT do
       if not blocked[i] then
         blocked[i] = true
         if canDodge(blocked) then
@@ -189,102 +271,210 @@ local function moveRocks(self: CollisionDetector, seconds: number)
   self.nextWave -= seconds
   if self.nextWave <= 0 then
     dropWave(self)
-    self.nextWave += ramp(self, WAVE_GAP)
+    self.nextWave += ramp(self, WAVE_GAP) / pace(self)
   end
 
-  local speed = ramp(self, FALL_SPEED)
-  for _, lane in self.lanes do
-    for _, rock in lane do
+  local step = ramp(self, FALL_SPEED) * pace(self) * seconds
+  for _, lane in ipairs(self.lanes) do
+    for _, rock in ipairs(lane) do
       if rock.falling then
-        rock.y += speed * seconds
+        rock.y += step
         if rock.y > ROCK_END_Y then
           parkRock(rock)
         else
-          rock.node.y = rock.y
-          rock.node.rotation += rock.spin * seconds
+          setNumber(rock.yProperty, rock.y)
         end
       end
     end
   end
 end
 
--- ── Round control ───────────────────────────────────────────
+-- ── The jet ─────────────────────────────────────────────────
 
-local function beginRound(self: CollisionDetector)
-  self.playing = true
-  if self.score then
-    self.score.value = 0
+-- Where the jet is, matching the MAIN GAME layer: it slides to the
+-- newest lane, and only changes course once a slide has finished.
+local function moveJet(self: CollisionDetector, seconds: number): number
+  local loc = math.max(-100, math.min(100, numberOf(self.jetLoc)))
+  setNumber(self.jetLoc, loc)
+  local target = math.floor((loc + 100) / 50 + 0.5) + 1
+
+  if self.jetFrom == self.jetTo and target ~= self.jetTo then
+    self.jetTo = target
+    self.jetTime = 0
   end
-  if self.gameOverActive then
-    self.gameOverActive.value = false
+
+  if self.jetFrom ~= self.jetTo then
+    self.jetTime += seconds
+    local t = self.jetTime / (math.max(numberOf(self.jetMoveMs), 1) / 1000)
+    if t >= 1 then
+      self.jetFrom = self.jetTo
+    else
+      local eased = t * t * (3 - 2 * t)
+      return LANE_X[self.jetFrom]
+        + (LANE_X[self.jetTo] - LANE_X[self.jetFrom]) * eased
+    end
   end
-  if self.mode then
-    self.menuMode = self.mode.value
-  end
-  self.nextWave = FIRST_WAVE_DELAY
-  parkRocks(self)
-  updateJetSpeed(self)
+  return LANE_X[self.jetTo]
 end
-
-local function endRound(self: CollisionDetector)
-  self.playing = false
-  parkRocks(self)
-  if self.choice then
-    self.choice.value = CHOICE_TRY_AGAIN
-  end
-  if self.gameOverActive then
-    self.gameOverActive.value = true
-  end
-  if self.start then
-    self.start.value = false
-  end
-  if self.jetLoc then
-    self.jetLoc.value = 0
-  end
-  if self.gameOver then
-    self.gameOver:fire()
-  end
-end
-
--- ── Per-frame checks ────────────────────────────────────────
 
 -- Scores passed rocks. Returns true when a rock touches the jet.
-local function checkRocks(self: CollisionDetector): boolean
-  local jet = self.jet
-  if not jet then
-    return false
-  end
-
-  local jetWorld = jet.worldTransform
-  local halfW = JET_HALF_W * math.abs(jetWorld.xx) * JET_FORGIVENESS
-  local halfH = JET_HALF_H * math.abs(jetWorld.yy) * JET_FORGIVENESS
-
-  for _, lane in self.lanes do
-    for _, rock in lane do
+local function checkRocks(self: CollisionDetector, jetX: number): boolean
+  for i, lane in ipairs(self.lanes) do
+    for _, rock in ipairs(lane) do
       if rock.falling and not rock.passed then
-        local laneWorld = rock.lane.worldTransform
-        local at = laneWorld * Vector.xy(rock.node.x, rock.y)
-        local radius = ROCK_RADIUS * rock.node.scaleX * math.abs(laneWorld.xx)
-
-        if at.y - radius > jetWorld.ty + halfH then
+        if rock.y - ROCK_RADIUS > JET_Y + JET_HALF_H then
           rock.passed = true
-          if self.score then
-            self.score.value += 1
-          end
+          setNumber(self.score, numberOf(self.score) + 1)
           updateJetSpeed(self)
         else
           -- Distance from the rock's centre to the jet's box.
-          local dx = math.max(math.abs(at.x - jetWorld.tx) - halfW, 0)
-          local dy = math.max(math.abs(at.y - jetWorld.ty) - halfH, 0)
-          if dx * dx + dy * dy <= radius * radius then
+          local dx = math.max(math.abs(LANE_X[i] - jetX) - JET_HALF_W, 0)
+          local dy = math.max(math.abs(rock.y - JET_Y) - JET_HALF_H, 0)
+          if dx * dx + dy * dy <= ROCK_RADIUS * ROCK_RADIUS then
             return true
           end
         end
       end
     end
   end
-
   return false
+end
+
+-- ── Screens ─────────────────────────────────────────────────
+
+local function stopRound(self: CollisionDetector)
+  self.playing = false
+  parkRocks(self)
+  setFlag(self.start, false)
+  setNumber(self.jetLoc, 0)
+end
+
+local function beginRound(self: CollisionDetector)
+  parkRocks(self)
+  self.nextWave = FIRST_WAVE_DELAY
+  self.jetFrom = 3
+  self.jetTo = 3
+  self.jetTime = 0
+  setNumber(self.jetLoc, 0)
+  setNumber(self.score, 0)
+  updateJetSpeed(self)
+  setFlag(self.over, false)
+  setFlag(self.start, true)
+  self.playing = true
+end
+
+local function endRound(self: CollisionDetector)
+  stopRound(self)
+  setNumber(self.choice, CHOICE_TRY_AGAIN)
+  setFlag(self.over, true)
+  if self.gameOver then
+    self.gameOver:fire()
+  end
+end
+
+-- Everything off, ready for the next power on.
+local function reset(self: CollisionDetector)
+  stopRound(self)
+  self.bootTime = 0
+  self.menuMode = MENU_START
+  setNumber(self.mode, MENU_START)
+  setFlag(self.over, false)
+  setFlag(self.settingsOpen, false)
+  setFlag(self.confirm, false)
+  setFlag(self.back, false)
+end
+
+local function updateMenu(self: CollisionDetector)
+  local mode =
+    math.max(MENU_START, math.min(MENU_EXIT, numberOf(self.mode)))
+  setNumber(self.mode, mode)
+  self.menuMode = mode
+  setNumber(self.jetLoc, 0)
+
+  take(self.back)
+  if take(self.confirm) then
+    if mode == MENU_SETTINGS then
+      setNumber(self.settingsRow, ROW_DIFFICULTY)
+      setFlag(self.settingsOpen, true)
+    elseif mode == MENU_EXIT then
+      -- Same as sliding the power switch to OFF.
+      setFlag(self.power, false)
+      setNumber(self.powerLevel, 0)
+      reset(self)
+    else
+      beginRound(self)
+    end
+  end
+end
+
+local function showSettings(self: CollisionDetector)
+  setText(
+    self.difficultyText,
+    DIFFICULTY_NAMES[numberOf(self.difficulty) + 1] or 'NORMAL'
+  )
+  setText(self.speedUpText, if isOn(self.speedUp) then 'ON' else 'OFF')
+  setText(
+    self.screenText,
+    if numberOf(self.greyScreen) > 0 then 'GREY' else 'GREEN'
+  )
+end
+
+local function updateSettings(self: CollisionDetector)
+  local row = numberOf(self.settingsRow) + takeUpDown(self)
+  row = math.max(ROW_DIFFICULTY, math.min(ROW_BACK, row))
+  setNumber(self.settingsRow, row)
+
+  local change = takeLeftRight(self)
+  local confirmed = take(self.confirm)
+  local close = take(self.back)
+
+  if row == ROW_BACK then
+    close = close or confirmed
+  elseif confirmed then
+    change = 1
+  end
+
+  if change ~= 0 then
+    if row == ROW_DIFFICULTY then
+      setNumber(self.difficulty, (numberOf(self.difficulty) + change) % 3)
+    elseif row == ROW_SPEED_UP then
+      setFlag(self.speedUp, not isOn(self.speedUp))
+    elseif row == ROW_SCREEN then
+      setNumber(self.greyScreen, 1 - numberOf(self.greyScreen))
+    end
+  end
+
+  if close then
+    setFlag(self.settingsOpen, false)
+  end
+end
+
+local function updateGameOver(self: CollisionDetector)
+  takeUpDown(self)
+  takeLeftRight(self)
+  local confirmed = take(self.confirm)
+  local leave = take(self.back)
+
+  if confirmed and numberOf(self.choice) == CHOICE_TRY_AGAIN then
+    beginRound(self)
+  elseif confirmed or leave then
+    setFlag(self.over, false)
+  end
+end
+
+local function updateRound(self: CollisionDetector, seconds: number)
+  takeUpDown(self)
+  take(self.confirm)
+  if take(self.back) then
+    stopRound(self)
+    return
+  end
+
+  local jetX = moveJet(self, seconds)
+  moveRocks(self, seconds)
+  if checkRocks(self, jetX) then
+    endRound(self)
+  end
 end
 
 -- ── Node lifecycle ──────────────────────────────────────────
@@ -293,103 +483,84 @@ function init(self: CollisionDetector, context: Context): boolean
   -- The first init runs before the view model is bound, on an
   -- instance Rive throws away. The next one gets the data.
   local vm = context:viewModel()
-  local artboard = context:artboard()
-  if not vm or not artboard then
+  if not vm then
     return true
   end
 
   self.gameOver = vm:getTrigger('GameOver')
-  self.gameOverActive = vm:getBoolean('GAME OVER ACTIVE')
+  self.over = vm:getBoolean('GAME OVER ACTIVE')
   self.start = vm:getBoolean('START')
   self.power = vm:getBoolean('SWITCH')
+  self.powerLevel = vm:getNumber('ON/OFF')
+  self.confirm = vm:getBoolean('BUTTON CONFIRM')
+  self.back = vm:getBoolean('BUTTON BACK')
+  self.settingsOpen = vm:getBoolean('SETTINGS OPEN')
+  self.settingsRow = vm:getNumber('SETTINGS ROW')
+  self.difficulty = vm:getNumber('DIFFICULTY')
+  self.speedUp = vm:getBoolean('SPEED UP')
+  self.greyScreen = vm:getNumber('GREY SCREEN')
+  self.difficultyText = vm:getString('DIFFICULTY TEXT')
+  self.speedUpText = vm:getString('SPEED UP TEXT')
+  self.screenText = vm:getString('SCREEN TEXT')
   self.score = vm:getNumber('SCORE')
   self.choice = vm:getNumber('CHOICE')
   self.jetLoc = vm:getNumber('JET LOC')
   self.mode = vm:getNumber('MODE')
   self.jetMoveMs = vm:getNumber('JET MOVE MS')
 
-  self.jet = artboard:node(JET_HITBOX_NAME)
-  if not self.jet then
-    print(`[CollisionDetector] ERROR: node '{JET_HITBOX_NAME}' not found.`)
-  end
-
-  -- ROCK GROUP holds one group per lane, and each lane its rocks.
-  local rockGroup = artboard:node(ROCK_GROUP_NAME)
-  if rockGroup then
-    local laneNodes = rockGroup.children
-    table.sort(laneNodes, function(a: NodeData, b: NodeData): boolean
-      return a.x < b.x
-    end)
-    for _, laneNode in laneNodes do
-      local lane: { Rock } = {}
-      for _, node in laneNode.children do
-        table.insert(lane, {
-          node = node,
-          lane = laneNode,
-          restY = node.y,
-          y = node.y,
-          spin = 0,
-          falling = false,
-          passed = false,
-        })
+  for lane = 1, LANE_COUNT do
+    local rocks: { Rock } = {}
+    for i = 1, ROCKS_PER_LANE do
+      local name = 'LANE ' .. lane .. ' ROCK ' .. i
+      local yProperty = vm:getNumber(name)
+      if not yProperty then
+        print('[CollisionDetector] ERROR: no property ' .. name)
       end
-      table.insert(self.lanes, lane)
+      table.insert(rocks, {
+        yProperty = yProperty,
+        y = ROCK_PARK_Y,
+        falling = false,
+        passed = false,
+      })
     end
-  else
-    print(`[CollisionDetector] ERROR: node '{ROCK_GROUP_NAME}' not found.`)
+    table.insert(self.lanes, rocks)
   end
 
-  local gameStarted = vm:getTrigger('GameStarted')
-  if gameStarted then
-    gameStarted:addListener(function()
-      beginRound(self)
-    end)
-  end
-
+  self.ready = true
   return true
 end
 
 function advance(self: CollisionDetector, seconds: number): boolean
-  local start = self.start
-  local over = self.gameOverActive
-  if not start or not over then
+  if not self.ready then
     return true
   end
 
-  -- Up and down also move the main menu's highlight. Hold it still
-  -- while the menu is not on screen.
-  if (self.playing or over.value) and self.mode then
-    self.mode.value = self.menuMode
+  if not isOn(self.power) then
+    reset(self)
+    return true
   end
 
-  if over.value then
-    if self.power and not self.power.value then
-      over.value = false
-    elseif start.value and self.choice then
-      -- Try again leaves START on, and the SCREEN layer restarts the
-      -- game. Exit turns it off, and the layer returns to the menu.
-      if self.choice.value ~= CHOICE_TRY_AGAIN then
-        start.value = false
-        over.value = false
-      end
-    end
+  -- Ignore the buttons until the boot screens have finished.
+  if self.bootTime < BOOT_SECONDS then
+    local bootTime = self.bootTime + seconds
+    reset(self)
+    self.bootTime = bootTime
+    return true
+  end
+
+  -- A hitch must not carry a rock straight through the jet.
+  local step = math.min(seconds, 1 / 20)
+
+  if isOn(self.over) then
+    updateGameOver(self)
   elseif self.playing then
-    if not start.value then
-      -- SELECT or the power switch ended the round.
-      self.playing = false
-      parkRocks(self)
-    else
-      if self.jetLoc then
-        self.jetLoc.value =
-          math.clamp(self.jetLoc.value, -JET_LOC_LIMIT, JET_LOC_LIMIT)
-      end
-      moveRocks(self, seconds)
-      if checkRocks(self) then
-        endRound(self)
-      end
-    end
+    updateRound(self, step)
+  elseif isOn(self.settingsOpen) then
+    updateSettings(self)
+  else
+    updateMenu(self)
   end
-
+  showSettings(self)
   return true
 end
 
@@ -401,16 +572,31 @@ end
 
 return function(): Node<CollisionDetector>
   return {
-    jet = nil,
-    lanes = {},
-    nextWave = 0,
+    ready = false,
+    bootTime = 0,
     playing = false,
     menuMode = 0,
+    lanes = {},
+    nextWave = 0,
+    jetFrom = 3,
+    jetTo = 3,
+    jetTime = 0,
 
     gameOver = nil,
-    gameOverActive = nil,
+    over = nil,
     start = nil,
     power = nil,
+    powerLevel = nil,
+    confirm = nil,
+    back = nil,
+    settingsOpen = nil,
+    settingsRow = nil,
+    difficulty = nil,
+    speedUp = nil,
+    greyScreen = nil,
+    difficultyText = nil,
+    speedUpText = nil,
+    screenText = nil,
     score = nil,
     choice = nil,
     jetLoc = nil,
